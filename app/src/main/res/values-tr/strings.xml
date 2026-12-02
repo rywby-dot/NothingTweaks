@@ -239,4 +239,40 @@
     <string name="about_feature_summary">Yeni fikirler veya özellik istekleri önerin</string>
     <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Nothing OS için ❤ ile yapıldı</string>
+    <string name="cat_material_theme">Material renkleri</string>
+    <string name="pref_material_enabled">Özel sistem paleti</string>
+    <string name="pref_material_enabled_summary">Aşağıdan yapılandırıp Paleti uygula seçeneğine dokunun. Geçerli sistem temasını geri yüklemek için kapatıp uygulayın.</string>
+    <string name="pref_material_mode">Palet modu</string>
+    <string name="pref_material_mode_seed">Tek kaynak rengi</string>
+    <string name="pref_material_mode_families">Özel renk aileleri</string>
+    <string name="pref_material_seed">Kaynak rengi</string>
+    <string name="pref_material_seed_help">#RRGGBB girin. Sistem ayarlarında seçili rengi kullanmak için boş bırakın. Otomatik renk aileleri bu renkten oluşturulur.</string>
+    <string name="pref_material_automatic">Otomatik</string>
+    <string name="pref_material_hex_error">#6750A4 gibi 6 onaltılık basamak girin veya otomatik renk için boş bırakın.</string>
+    <string name="pref_material_amoled">AMOLED · yalnızca koyu tema</string>
+    <string name="pref_material_amoled_off">Kapalı · oluşturulan yüzeyler</string>
+    <string name="pref_material_amoled_background">Siyah arka plan · tonlu kartlar</string>
+    <string name="pref_material_amoled_all">Tüm yüzeyler siyah · kartlar arka planla birleşir</string>
+    <string name="pref_material_apply">Paleti uygula</string>
+    <string name="pref_material_apply_summary">Bu ayarları etkin sistem paleti olarak kaydedin. AMOLED, Material arka planlarını ve kapsayıcılarını değiştirir; uygulamaların kendi renkleri değişmeyebilir.</string>
+    <string name="pref_material_apply_requested">Sistem paleti güncellemesi istendi</string>
+    <string name="pref_material_primary">Primary · Ana vurgu</string>
+    <string name="pref_material_primary_help">Ana vurgu. #RRGGBB girin veya otomatik oluşturmak için boş bırakın. Bir ton ailesi tanımlar.</string>
+    <string name="pref_material_secondary">Secondary · Ek vurgu</string>
+    <string name="pref_material_secondary_help">Ek vurgu. #RRGGBB girin veya otomatik oluşturmak için boş bırakın. Bir ton ailesi tanımlar.</string>
+    <string name="pref_material_tertiary">Tertiary · Kontrast vurgu</string>
+    <string name="pref_material_tertiary_help">Kontrast vurgu. #RRGGBB girin veya otomatik oluşturmak için boş bırakın. Bir ton ailesi tanımlar.</string>
+    <string name="pref_material_neutral">Neutral · Yüzeyler</string>
+    <string name="pref_material_neutral_help">Yüzeyler. Burada siyah seçmek arka planları siyah yapmaz. Bunun için AMOLED kullanın. #RRGGBB girin veya otomatik oluşturmak için boş bırakın. Bir ton ailesi tanımlar.</string>
+    <string name="pref_material_neutral_variant">Neutral Variant · Ana hatlar ve yüzeyler</string>
+    <string name="pref_material_neutral_variant_help">Ana hatlar ve yüzeyler. #RRGGBB girin veya otomatik oluşturmak için boş bırakın. Bir ton ailesi tanımlar.</string>
+    <string name="cat_home_colors">Ana ekran renkleri</string>
+    <string name="pref_home_icon_background">Uygulama simgesi arka planı</string>
+    <string name="pref_home_folder_background">Klasör arka planı</string>
+    <string name="pref_home_widget_background">Widget arka planı</string>
+    <string name="pref_home_color_help">#RRGGBB girin veya sistem rengine dönmek için boş bırakın. Material paletinden bağımsızdır. Nothing kartlarına ve sistem renklerini kullanan widgetlara uygulanır. Değişiklikten sonra ana ekrana dönün.</string>
+    <string name="pref_reverse_charging_override" formatted="false">Ters şarj sınırını değiştir</string>
+    <string name="pref_reverse_charging_override_summary" formatted="false">Sistem sınırı yerine aşağıdaki eşiği kullan. Kapatıldığında önceki sistem eşiği geri yüklenir.</string>
+    <string name="pref_reverse_charging_level" formatted="false">Ters şarj durdurma eşiği (%)</string>
+    <string name="pref_reverse_charging_level_summary" formatted="false">0 pil yüzdesi sınırını kaldırır. 1 ile 99 arasındaki değerler, pil bu yüzdenin altına düşünce ters şarjı durdurur. Sistem veya hızlı ayarlardan ters şarjı açın.</string>
 </resources>

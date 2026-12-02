@@ -15,10 +15,132 @@
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        app:title="@string/cat_material_theme"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_material_enabled"
+            app:title="@string/pref_material_enabled"
+            app:summary="@string/pref_material_enabled_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_material_mode"
+            app:title="@string/pref_material_mode"
+            app:entries="@array/material_mode_entries"
+            app:entryValues="@array/material_mode_values"
+            app:defaultValue="seed"
+            app:dependency="pref_material_enabled"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_material_seed"
+            app:title="@string/pref_material_seed"
+            app:dialogMessage="@string/pref_material_seed_help"
+            app:defaultValue=""
+            app:dependency="pref_material_enabled"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_material_primary"
+            app:title="@string/pref_material_primary"
+            app:dialogMessage="@string/pref_material_primary_help"
+            app:defaultValue=""
+            app:dependency="pref_material_enabled"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_material_secondary"
+            app:title="@string/pref_material_secondary"
+            app:dialogMessage="@string/pref_material_secondary_help"
+            app:defaultValue=""
+            app:dependency="pref_material_enabled"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_material_tertiary"
+            app:title="@string/pref_material_tertiary"
+            app:dialogMessage="@string/pref_material_tertiary_help"
+            app:defaultValue=""
+            app:dependency="pref_material_enabled"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_material_neutral"
+            app:title="@string/pref_material_neutral"
+            app:dialogMessage="@string/pref_material_neutral_help"
+            app:defaultValue=""
+            app:dependency="pref_material_enabled"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_material_neutral_variant"
+            app:title="@string/pref_material_neutral_variant"
+            app:dialogMessage="@string/pref_material_neutral_variant_help"
+            app:defaultValue=""
+            app:dependency="pref_material_enabled"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_material_amoled"
+            app:title="@string/pref_material_amoled"
+            app:entries="@array/material_amoled_entries"
+            app:entryValues="@array/material_amoled_values"
+            app:defaultValue="off"
+            app:dependency="pref_material_enabled"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_material_apply"
+            app:title="@string/pref_material_apply"
+            app:summary="@string/pref_material_apply_summary"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:title="@string/cat_home_colors"
+        app:iconSpaceReserved="false">
+
+        <EditTextPreference
+            app:key="pref_home_icon_background"
+            app:title="@string/pref_home_icon_background"
+            app:dialogMessage="@string/pref_home_color_help"
+            app:defaultValue=""
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_home_folder_background"
+            app:title="@string/pref_home_folder_background"
+            app:dialogMessage="@string/pref_home_color_help"
+            app:defaultValue=""
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_home_widget_background"
+            app:title="@string/pref_home_widget_background"
+            app:dialogMessage="@string/pref_home_color_help"
+            app:defaultValue=""
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
     <!-- 1. Status Bar -->
     <PreferenceCategory
         app:title="@string/cat_statusbar"
         app:iconSpaceReserved="false">
+
+        <SeekBarPreference
+            app:key="pref_statusbar_white_opacity"
+            app:title="@string/pref_statusbar_white_opacity"
+            app:summary="@string/pref_statusbar_white_opacity_summary"
+            app:min="0"
+            android:max="100"
+            app:defaultValue="100"
+            app:showSeekBarValue="true"
+            app:iconSpaceReserved="false" />
 
         <SwitchPreferenceCompat
             app:key="pref_status_bar_brightness_slider"
@@ -497,6 +619,26 @@
     <PreferenceCategory
         app:title="@string/cat_battery"
         app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_reverse_charging_override"
+            app:title="@string/pref_reverse_charging_override"
+            app:summary="@string/pref_reverse_charging_override_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SeekBarPreference
+            app:key="pref_reverse_charging_level"
+            app:title="@string/pref_reverse_charging_level"
+            app:summary="@string/pref_reverse_charging_level_summary"
+            app:min="0"
+            android:max="99"
+            app:seekBarIncrement="1"
+            app:defaultValue="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            app:dependency="pref_reverse_charging_override"
+            app:iconSpaceReserved="false" />
 
         <SwitchPreferenceCompat
             app:key="pref_battery_cap_enabled"

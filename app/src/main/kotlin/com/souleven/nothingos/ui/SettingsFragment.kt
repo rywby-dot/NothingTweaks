@@ -14,6 +14,7 @@ import android.widget.TextView
 import android.view.ViewGroup
 import android.widget.SeekBar
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.widget.addTextChangedListener
 import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
@@ -30,6 +31,8 @@ import com.souleven.nothingos.MainHook
 import com.souleven.nothingos.R
 import com.souleven.nothingos.hooks.BatteryCapSeekBarPreference
 import com.souleven.nothingos.hooks.EssentialKeyHooks
+import com.souleven.nothingos.hooks.HomeScreenColors
+import com.souleven.nothingos.hooks.MaterialThemeConfig
 import com.souleven.nothingos.hooks.PowerButtonHooks
 import com.souleven.nothingos.hooks.RemotePreferenceProvider
 import com.souleven.nothingos.hooks.StatusBarIconHooks
@@ -53,6 +56,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         wireBatteryCapDependencies()
         wirePowerButtonDependencies()
         wireEssentialKey()
+        wireMaterialTheme()
 
         requireRebootOnEnable("allow_180_rotation")
         requireRebootOnEnable("pref_advanced_power_menu")
@@ -75,6 +79,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         wireBatteryCapDependencies()
         wirePowerButtonDependencies()
         wireEssentialKey()
+        wireMaterialTheme()
         updateVolumeStepsSummary()
         updateHideStatusBarIconsSummary()
     }
@@ -85,6 +90,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
+        if (key == MaterialThemeConfig.KEY_ENABLED || key == MaterialThemeConfig.KEY_MODE) {
+            wireMaterialTheme()
+        }
         val ctx = context ?: return
         try {
             val uri = if (key != null) {
@@ -422,6 +430,35 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         dialog.show()
     }
 
+    private fun wireMaterialTheme() {
+        val prefs = preferenceManager.sharedPreferences ?: return
+        val advanced = prefs.getBoolean(MaterialThemeConfig.KEY_ENABLED, false) &&
+            prefs.getString(MaterialThemeConfig.KEY_MODE, MaterialThemeConfig.MODE_SEED) == MaterialThemeConfig.MODE_FAMILIES
+        MaterialThemeConfig.Family.entries.forEach { family ->
+            findPreference<EditTextPreference>(family.key)?.isEnabled = advanced
+        }
+        (MaterialThemeConfig.Family.entries.map { it.key } + MaterialThemeConfig.KEY_SEED + HomeScreenColors.KEYS).forEach { key ->
+            findPreference<EditTextPreference>(key)?.summaryProvider = Preference.SummaryProvider<EditTextPreference> {
+                it.text?.takeIf { color -> color.isNotEmpty() } ?: getString(R.string.pref_material_automatic)
+            }
+        }
+        findPreference<Preference>(MaterialThemeConfig.KEY_APPLY)?.setOnPreferenceClickListener {
+            val keys = MaterialThemeConfig.Family.entries.map { it.key } + MaterialThemeConfig.KEY_SEED
+            if (keys.any { MaterialThemeConfig.normalize(prefs.getString(it, "").orEmpty()) == null }) {
+                android.widget.Toast.makeText(requireContext(), R.string.pref_material_hex_error,
+                    android.widget.Toast.LENGTH_LONG).show()
+                return@setOnPreferenceClickListener true
+            }
+            val config = MaterialThemeConfig.fromDraft(prefs.getBoolean(MaterialThemeConfig.KEY_ENABLED, false)) {
+                prefs.getString(it, "").orEmpty()
+            }
+            prefs.edit { putString(MaterialThemeConfig.KEY_APPLIED, config.encode()) }
+            android.widget.Toast.makeText(requireContext(), R.string.pref_material_apply_requested,
+                android.widget.Toast.LENGTH_SHORT).show()
+            true
+        }
+    }
+
     override fun onDisplayPreferenceDialog(preference: Preference) {
         when (preference) {
             is EditTextPreference -> showCustomEditTextDialog(preference)
@@ -470,6 +507,19 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         dialog.show()
+        if (MaterialThemeConfig.isColorKey(preference.key) || HomeScreenColors.isColorKey(preference.key)) {
+            editText.hint = "#RRGGBB"
+            editText.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val normalized = MaterialThemeConfig.normalize(editText.text?.toString().orEmpty())
+                if (normalized == null) {
+                    textInputLayout.error = getString(R.string.pref_material_hex_error)
+                } else if (preference.callChangeListener(normalized)) {
+                    preference.text = normalized
+                    dialog.dismiss()
+                }
+            }
+        }
 
         editText.requestFocus()
         editText.post {

@@ -239,4 +239,40 @@
     <string name="about_feature_summary">新しいアイデアや機能の要望を提案</string>
     <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Nothing OSのために❤を込めて作成</string>
+    <string name="cat_material_theme">Material カラー</string>
+    <string name="pref_material_enabled">カスタムシステムパレット</string>
+    <string name="pref_material_enabled_summary">下で設定して「パレットを適用」を押してください。無効にして適用すると、現在のシステムテーマに戻ります。</string>
+    <string name="pref_material_mode">パレットのモード</string>
+    <string name="pref_material_mode_seed">1つの元の色</string>
+    <string name="pref_material_mode_families">色グループを個別に設定</string>
+    <string name="pref_material_seed">元の色</string>
+    <string name="pref_material_seed_help">#RRGGBB を入力してください。空欄の場合はシステム設定で選択した色を使用します。この色から自動設定の色グループを生成します。</string>
+    <string name="pref_material_automatic">自動</string>
+    <string name="pref_material_hex_error">#6750A4 のような6桁の16進数を入力するか、自動にするには空欄にしてください。</string>
+    <string name="pref_material_amoled">AMOLED · ダークテーマのみ</string>
+    <string name="pref_material_amoled_off">オフ · 生成されたサーフェス色</string>
+    <string name="pref_material_amoled_background">黒い背景 · 色調を保つカード</string>
+    <string name="pref_material_amoled_all">すべてのサーフェスを黒にする · カードも背景と同じ黒</string>
+    <string name="pref_material_apply">パレットを適用</string>
+    <string name="pref_material_apply_summary">この設定をシステムの有効なパレットとして保存します。AMOLED は Material の背景とコンテナに適用されます。アプリ独自の色は変わらない場合があります。</string>
+    <string name="pref_material_apply_requested">システムパレットの更新を要求しました</string>
+    <string name="pref_material_primary">Primary · メインアクセント</string>
+    <string name="pref_material_primary_help">メインアクセント. #RRGGBB を入力するか、自動生成するには空欄にしてください。色調のグループを指定します。</string>
+    <string name="pref_material_secondary">Secondary · 追加アクセント</string>
+    <string name="pref_material_secondary_help">追加アクセント. #RRGGBB を入力するか、自動生成するには空欄にしてください。色調のグループを指定します。</string>
+    <string name="pref_material_tertiary">Tertiary · 対照的なアクセント</string>
+    <string name="pref_material_tertiary_help">対照的なアクセント. #RRGGBB を入力するか、自動生成するには空欄にしてください。色調のグループを指定します。</string>
+    <string name="pref_material_neutral">Neutral · サーフェス</string>
+    <string name="pref_material_neutral_help">サーフェス. ここで黒を指定しても背景全体は黒になりません。黒い背景には AMOLED を使用してください。#RRGGBB を入力するか、自動生成するには空欄にしてください。色調のグループを指定します。</string>
+    <string name="pref_material_neutral_variant">Neutral Variant · 輪郭とサーフェス</string>
+    <string name="pref_material_neutral_variant_help">輪郭とサーフェス. #RRGGBB を入力するか、自動生成するには空欄にしてください。色調のグループを指定します。</string>
+    <string name="cat_home_colors">ホーム画面の色</string>
+    <string name="pref_home_icon_background">アプリアイコンの背景</string>
+    <string name="pref_home_folder_background">フォルダの背景</string>
+    <string name="pref_home_widget_background">ウィジェットの背景</string>
+    <string name="pref_home_color_help">#RRGGBB を入力するか、システム色に戻すには空欄にしてください。Material パレットとは独立しています。Nothing カードとシステム色を使用するウィジェットに適用されます。変更後はホーム画面に戻ってください。</string>
+    <string name="pref_reverse_charging_override" formatted="false">リバース充電の制限を変更</string>
+    <string name="pref_reverse_charging_override_summary" formatted="false">システムの制限の代わりに下の値を使用します。無効にすると以前のシステム値に戻ります。</string>
+    <string name="pref_reverse_charging_level" formatted="false">リバース充電の停止残量 (%)</string>
+    <string name="pref_reverse_charging_level_summary" formatted="false">0 は残量による制限なしです。1～99 はその割合未満になるとリバース充電を停止します。システム設定またはクイック設定で充電を有効にしてください。</string>
 </resources>

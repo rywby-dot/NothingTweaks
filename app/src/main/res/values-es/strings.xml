@@ -239,4 +239,40 @@
     <string name="about_feature_summary">Sugerir nuevas ideas o peticiones de funciones</string>
     <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Hecho con ❤ para Nothing OS</string>
+    <string name="cat_material_theme">Colores de Material</string>
+    <string name="pref_material_enabled">Paleta del sistema personalizada</string>
+    <string name="pref_material_enabled_summary">Configura los colores y pulsa Aplicar paleta. Desactiva y aplica para restaurar el tema actual del sistema.</string>
+    <string name="pref_material_mode">Modo de paleta</string>
+    <string name="pref_material_mode_seed">Un color de origen</string>
+    <string name="pref_material_mode_families">Familias de colores personalizadas</string>
+    <string name="pref_material_seed">Color de origen</string>
+    <string name="pref_material_seed_help">Introduce #RRGGBB. Déjalo vacío para usar el color seleccionado en los ajustes del sistema. El generador creará todas las familias automáticas a partir de ese color.</string>
+    <string name="pref_material_automatic">Automático</string>
+    <string name="pref_material_hex_error">Introduce 6 dígitos hexadecimales, como #6750A4, o déjalo vacío para usar el modo automático.</string>
+    <string name="pref_material_amoled">AMOLED · solo tema oscuro</string>
+    <string name="pref_material_amoled_off">Desactivado · superficies generadas</string>
+    <string name="pref_material_amoled_background">Fondo negro · tarjetas con tonos</string>
+    <string name="pref_material_amoled_all">Todas las superficies negras · tarjetas fundidas con el fondo</string>
+    <string name="pref_material_apply">Aplicar paleta</string>
+    <string name="pref_material_apply_summary">Guardar estos ajustes como paleta activa del sistema. AMOLED afecta a los fondos y contenedores de Material; los colores propios de las aplicaciones pueden mantenerse.</string>
+    <string name="pref_material_apply_requested">Actualización de la paleta del sistema solicitada</string>
+    <string name="pref_material_primary">Primary · Acento principal</string>
+    <string name="pref_material_primary_help">Acento principal. Introduce #RRGGBB o déjalo vacío para generar el color automáticamente. Define una familia de tonos.</string>
+    <string name="pref_material_secondary">Secondary · Acento adicional</string>
+    <string name="pref_material_secondary_help">Acento adicional. Introduce #RRGGBB o déjalo vacío para generar el color automáticamente. Define una familia de tonos.</string>
+    <string name="pref_material_tertiary">Tertiary · Acento de contraste</string>
+    <string name="pref_material_tertiary_help">Acento de contraste. Introduce #RRGGBB o déjalo vacío para generar el color automáticamente. Define una familia de tonos.</string>
+    <string name="pref_material_neutral">Neutral · Superficies</string>
+    <string name="pref_material_neutral_help">Superficies. El negro aquí no fuerza fondos negros. Usa AMOLED para eso. Introduce #RRGGBB o déjalo vacío para generar el color automáticamente. Define una familia de tonos.</string>
+    <string name="pref_material_neutral_variant">Neutral Variant · Contornos y superficies</string>
+    <string name="pref_material_neutral_variant_help">Contornos y superficies. Introduce #RRGGBB o déjalo vacío para generar el color automáticamente. Define una familia de tonos.</string>
+    <string name="cat_home_colors">Colores de la pantalla de inicio</string>
+    <string name="pref_home_icon_background">Fondo de los iconos</string>
+    <string name="pref_home_folder_background">Fondo de las carpetas</string>
+    <string name="pref_home_widget_background">Fondo de los widgets</string>
+    <string name="pref_home_color_help">Introduce #RRGGBB o déjalo vacío para restaurar el color del sistema. Independiente de la paleta Material. Afecta a tarjetas Nothing y widgets con colores del sistema. Vuelve a la pantalla de inicio tras cambiarlo.</string>
+    <string name="pref_reverse_charging_override" formatted="false">Sustituir el límite de carga inversa</string>
+    <string name="pref_reverse_charging_override_summary" formatted="false">Usar el umbral inferior en lugar del límite del sistema. Al desactivar se restaura el umbral anterior.</string>
+    <string name="pref_reverse_charging_level" formatted="false">Umbral de carga inversa (%)</string>
+    <string name="pref_reverse_charging_level_summary" formatted="false">0 desactiva el límite por porcentaje. Los valores de 1 a 99 detienen la carga inversa por debajo de ese porcentaje. Activa la carga inversa desde los ajustes del sistema o los ajustes rápidos.</string>
 </resources>

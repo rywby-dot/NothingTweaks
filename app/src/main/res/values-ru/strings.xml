@@ -243,4 +243,42 @@
     <string name="about_feature_summary">Предложить новые идеи или функции</string>
     <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Сделано с ❤ для Nothing OS</string>
+    <string name="pref_statusbar_white_opacity">Непрозрачность белого статус-бара</string>
+    <string name="pref_statusbar_white_opacity_summary">100% — полностью непрозрачно. Применяется ко всему статус-бару со светлыми значками; тёмные значки сохраняют системный вид.</string>
+    <string name="cat_material_theme">Цвета Material</string>
+    <string name="pref_material_enabled">Своя системная палитра</string>
+    <string name="pref_material_enabled_summary">Настройте цвета и нажмите «Применить палитру». Выключите и примените, чтобы вернуть текущую системную тему.</string>
+    <string name="pref_material_mode">Режим палитры</string>
+    <string name="pref_material_mode_seed">Один исходный цвет</string>
+    <string name="pref_material_mode_families">Свои семейства цветов</string>
+    <string name="pref_material_seed">Исходный цвет</string>
+    <string name="pref_material_seed_help">Введите #RRGGBB. Оставьте пустым для цвета, выбранного в системных настройках. Из этого цвета генератор создаст все автоматические семейства.</string>
+    <string name="pref_material_primary">Primary · основной акцент</string>
+    <string name="pref_material_secondary">Secondary · дополнительный акцент</string>
+    <string name="pref_material_tertiary">Tertiary · контрастный акцент</string>
+    <string name="pref_material_neutral">Neutral · поверхности</string>
+    <string name="pref_material_neutral_variant">Neutral variant · контуры и поверхности</string>
+    <string name="pref_material_primary_help">Основной акцент важных элементов. Введите #RRGGBB или оставьте пустым для автоматической генерации. Задаётся семейство оттенков, а не фиксированный цвет всех элементов.</string>
+    <string name="pref_material_secondary_help">Дополнительный акцент менее заметных элементов. Введите #RRGGBB или оставьте пустым для автоматической генерации.</string>
+    <string name="pref_material_tertiary_help">Контрастный акцент дополнительных элементов. Введите #RRGGBB или оставьте пустым для автоматической генерации.</string>
+    <string name="pref_material_neutral_help">Семейство оттенков фонов и поверхностей. Чёрный здесь не делает все фоны чёрными: для этого используйте AMOLED. Введите #RRGGBB или оставьте пустым для автоматической генерации.</string>
+    <string name="pref_material_neutral_variant_help">Семейство оттенков контуров и дополнительных поверхностей. Введите #RRGGBB или оставьте пустым для автоматической генерации.</string>
+    <string name="pref_material_automatic">Автоматически</string>
+    <string name="pref_material_hex_error">Введите 6 шестнадцатеричных цифр, например #6750A4, или оставьте пустым для автоматического цвета.</string>
+    <string name="pref_material_amoled">AMOLED · только тёмная тема</string>
+    <string name="pref_material_amoled_off">Выключен · поверхности из палитры</string>
+    <string name="pref_material_amoled_background">Чёрный фон · карточки с оттенками</string>
+    <string name="pref_material_amoled_all">Все поверхности чёрные · карточки сливаются с фоном</string>
+    <string name="pref_material_apply">Применить палитру</string>
+    <string name="pref_material_apply_summary">Сохранить эти настройки как активную системную палитру. AMOLED меняет фоны и контейнеры Material; собственные цвета приложений могут сохраняться.</string>
+    <string name="pref_material_apply_requested">Запрошено обновление системной палитры</string>
+    <string name="cat_home_colors">Цвета рабочего стола</string>
+    <string name="pref_home_icon_background">Фон иконок приложений</string>
+    <string name="pref_home_folder_background">Фон папок</string>
+    <string name="pref_home_widget_background">Фон виджетов</string>
+    <string name="pref_home_color_help">Введите #RRGGBB или оставьте пустым для системного цвета. Настройки независимы от палитры Material. Цвет виджетов применяется к карточкам Nothing и виджетам с системными цветами. После изменения вернитесь на рабочий стол.</string>
+    <string name="pref_reverse_charging_override" formatted="false">Снять штатный лимит реверсивной зарядки</string>
+    <string name="pref_reverse_charging_override_summary" formatted="false">Использовать порог ниже вместо системного. При выключении вернётся прежний системный порог.</string>
+    <string name="pref_reverse_charging_level" formatted="false">Порог отключения реверсивной зарядки (%)</string>
+    <string name="pref_reverse_charging_level_summary" formatted="false">0 отключает ограничение по заряду. Значение от 1 до 99 отключает реверсивную зарядку при заряде ниже этого процента. Включайте реверсивную зарядку в системных настройках или шторке.</string>
 </resources>

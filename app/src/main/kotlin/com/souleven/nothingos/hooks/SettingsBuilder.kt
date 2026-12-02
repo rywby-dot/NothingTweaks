@@ -1133,13 +1133,21 @@ object SettingsBuilder {
             setPrefTitle(pref, title)
             setPrefOrder(pref, order)
 
+            val materialResources = if (MaterialThemeConfig.isColorKey(key) || HomeScreenColors.isColorKey(key)) {
+                context.createPackageContext("com.souleven.nothingos", 0).resources
+            } else null
+            val emptySummary = materialResources?.getString(com.souleven.nothingos.R.string.pref_material_automatic) ?: "(Not set)"
             var currentVal = allPrefs?.getString(key, defaultVal) ?: defaultVal
-            setPrefSummary(pref, if (currentVal.isNotEmpty()) currentVal else "(Not set)")
+            setPrefSummary(pref, if (currentVal.isNotEmpty()) currentVal else emptySummary)
 
             setPrefClickListener(pref) {
                 val act = XposedHelpers.callMethod(fragment, "getActivity") as? Activity ?: return@setPrefClickListener
                 val editText = EditText(act).apply {
                     this.inputType = inputType
+                    if (materialResources != null) {
+                        hint = "#RRGGBB"
+                        this.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                    }
                     this.setText(currentVal)
                     this.setSelection(this.text.length)
                 }
@@ -1149,17 +1157,30 @@ object SettingsBuilder {
                     addView(editText)
                 }
 
-                AlertDialog.Builder(act)
+                val dialog = AlertDialog.Builder(act)
                     .setTitle(title)
                     .setView(container)
                     .setPositiveButton(android.R.string.ok) { _, _ ->
                         val newVal = editText.text.toString().trim()
                         currentVal = newVal
                         RemotePreferenceProvider.putPrefString(context, key, newVal)
-                        setPrefSummary(pref, if (newVal.isNotEmpty()) newVal else "(Not set)")
+                        setPrefSummary(pref, if (newVal.isNotEmpty()) newVal else emptySummary)
                     }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
+                if (materialResources != null) {
+                    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                        val normalized = MaterialThemeConfig.normalize(editText.text.toString())
+                        if (normalized == null) {
+                            editText.error = materialResources.getString(com.souleven.nothingos.R.string.pref_material_hex_error)
+                        } else {
+                            currentVal = normalized
+                            RemotePreferenceProvider.putPrefString(context, key, normalized)
+                            setPrefSummary(pref, normalized.ifEmpty { emptySummary })
+                            dialog.dismiss()
+                        }
+                    }
+                }
             }
             addPref(group, pref)
             return pref
@@ -1490,7 +1511,7 @@ object SettingsBuilder {
                                     val minVal = min ?: 0
                                     val maxVal = max ?: 100
                                     val defInt = defaultVal?.toIntOrNull() ?: minVal
-                                    val unit = if (key.contains("padding")) "dp" else if (key.contains("cap") || key.contains("battery")) "%" else ""
+                                    val unit = if (key.contains("padding")) "dp" else if (key.contains("cap") || key.contains("battery") || key == StatusBarOpacityHooks.KEY || key == ReverseCharging.KEY_LEVEL) "%" else ""
                                     addSeekBar(currentCategory, key, title, summary, minVal, maxVal, defInt, unit, requiresReboot, explicitOrder)
                                 }
                                 tag == "SwitchPreferenceCompat" || tag.endsWith("SwitchPreference") -> {
@@ -1514,6 +1535,34 @@ object SettingsBuilder {
                                 }
                                 tag.endsWith("ColorPreference") || key == "fp_color" -> {
                                     addColorPickerPref(currentCategory, key, title, defaultVal ?: "#FFD71921", explicitOrder)
+                                }
+                                key == MaterialThemeConfig.KEY_APPLY -> {
+                                    val applyPref = newPref(plainPrefClass)
+                                    setPrefKey(applyPref, key)
+                                    setPrefTitle(applyPref, title)
+                                    setPrefSummary(applyPref, summary)
+                                    setPrefOrder(applyPref, explicitOrder)
+                                    setPrefClickListener(applyPref) {
+                                        val snapshot = context.contentResolver.call(RemotePreferenceProvider.CONTENT_URI,
+                                            RemotePreferenceProvider.METHOD_GET_ALL, null, null)
+                                        if (snapshot != null) {
+                                            val colors = MaterialThemeConfig.Family.entries.map { it.key } + MaterialThemeConfig.KEY_SEED
+                                            if (colors.any { MaterialThemeConfig.normalize(snapshot.getString(it).orEmpty()) == null }) {
+                                                android.widget.Toast.makeText(context,
+                                                    modContext.getString(com.souleven.nothingos.R.string.pref_material_hex_error),
+                                                    android.widget.Toast.LENGTH_LONG).show()
+                                            } else {
+                                                val config = MaterialThemeConfig.fromDraft(snapshot.getBoolean(MaterialThemeConfig.KEY_ENABLED, false)) {
+                                                    snapshot.getString(it).orEmpty()
+                                                }
+                                                RemotePreferenceProvider.putPrefString(context, MaterialThemeConfig.KEY_APPLIED, config.encode())
+                                                android.widget.Toast.makeText(context,
+                                                    modContext.getString(com.souleven.nothingos.R.string.pref_material_apply_requested),
+                                                    android.widget.Toast.LENGTH_SHORT).show()
+                                            }
+                                        }
+                                    }
+                                    addPref(currentCategory, applyPref)
                                 }
                                 key == "pref_hide_statusbar_icons" -> {
                                     addHideStatusBarIconsPref(currentCategory, key, title, summary, explicitOrder)

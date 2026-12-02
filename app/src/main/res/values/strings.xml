@@ -243,4 +243,42 @@
     <string name="about_feature_summary">Suggest new ideas or feature requests</string>
     <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Made with ❤ for Nothing OS</string>
+    <string name="pref_statusbar_white_opacity">White status bar opacity</string>
+    <string name="pref_statusbar_white_opacity_summary">100% is fully opaque. Applies to the entire status bar while icons are light; dark icons keep their system appearance.</string>
+    <string name="cat_material_theme">Material colors</string>
+    <string name="pref_material_enabled">Custom system palette</string>
+    <string name="pref_material_enabled_summary">Configure below, then tap Apply palette. Turn off and apply to restore the current system theme.</string>
+    <string name="pref_material_mode">Palette mode</string>
+    <string name="pref_material_mode_seed">One source color</string>
+    <string name="pref_material_mode_families">Custom color families</string>
+    <string name="pref_material_seed">Source color</string>
+    <string name="pref_material_seed_help">Enter #RRGGBB. Leave empty to use the color selected in system settings. The generator creates all automatic families from this color.</string>
+    <string name="pref_material_primary">Primary · main accent</string>
+    <string name="pref_material_secondary">Secondary · additional accent</string>
+    <string name="pref_material_tertiary">Tertiary · contrasting accent</string>
+    <string name="pref_material_neutral">Neutral · surfaces</string>
+    <string name="pref_material_neutral_variant">Neutral variant · outlines and surfaces</string>
+    <string name="pref_material_primary_help">Main accent for prominent controls. Enter #RRGGBB, or leave empty for automatic generation. This defines a tonal family, not one fixed color for every control.</string>
+    <string name="pref_material_secondary_help">Additional accent for less prominent controls. Enter #RRGGBB, or leave empty for automatic generation.</string>
+    <string name="pref_material_tertiary_help">Contrasting accent for complementary elements. Enter #RRGGBB, or leave empty for automatic generation.</string>
+    <string name="pref_material_neutral_help">Tonal family for backgrounds and surfaces. Black here does not force black backgrounds; use AMOLED for that. Enter #RRGGBB, or leave empty for automatic generation.</string>
+    <string name="pref_material_neutral_variant_help">Tonal family for outlines and secondary surfaces. Enter #RRGGBB, or leave empty for automatic generation.</string>
+    <string name="pref_material_automatic">Automatic</string>
+    <string name="pref_material_hex_error">Enter 6 hex digits, for example #6750A4, or leave empty for automatic.</string>
+    <string name="pref_material_amoled">AMOLED · dark theme only</string>
+    <string name="pref_material_amoled_off">Off · generated surfaces</string>
+    <string name="pref_material_amoled_background">Black background · tonal cards</string>
+    <string name="pref_material_amoled_all">All surfaces black · cards blend into the background</string>
+    <string name="pref_material_apply">Apply palette</string>
+    <string name="pref_material_apply_summary">Save these settings as the active system palette. AMOLED affects Material backgrounds and containers; app-specific colors may stay unchanged.</string>
+    <string name="pref_material_apply_requested">System palette update requested</string>
+    <string name="cat_home_colors">Home screen colors</string>
+    <string name="pref_home_icon_background">App icon background</string>
+    <string name="pref_home_folder_background">Folder background</string>
+    <string name="pref_home_widget_background">Widget background</string>
+    <string name="pref_home_color_help">Enter #RRGGBB, or leave empty to restore the system color. Applies independently of the Material palette. Widget colors affect Nothing cards and widgets using system colors. Return to the home screen after changing.</string>
+    <string name="pref_reverse_charging_override" formatted="false">Override reverse charging limit</string>
+    <string name="pref_reverse_charging_override_summary" formatted="false">Use the threshold below instead of the system limit. Turning this off restores the previous system threshold.</string>
+    <string name="pref_reverse_charging_level" formatted="false">Reverse charging cutoff (%)</string>
+    <string name="pref_reverse_charging_level_summary" formatted="false">0 disables the battery-percentage cutoff. A value from 1 to 99 stops reverse charging below that percentage. Turn reverse charging on in system settings or Quick Settings.</string>
 </resources>

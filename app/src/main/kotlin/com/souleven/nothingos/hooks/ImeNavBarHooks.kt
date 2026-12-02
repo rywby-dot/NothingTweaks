@@ -1,372 +1,211 @@
 package com.souleven.nothingos.hooks
 
+import android.app.ActivityManager
+import android.content.Context
+import android.content.res.Resources
+import android.graphics.Insets
+import android.inputmethodservice.InputMethodService
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.view.ViewGroup
-import android.view.ViewTreeObserver
-import android.view.inputmethod.EditorInfo
-import android.inputmethodservice.InputMethodService
+import android.view.WindowInsets
+import android.view.WindowManager
+import com.souleven.nothingos.MainHook
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XposedBridge
 import de.robv.android.xposed.XposedHelpers
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam
-import com.souleven.nothingos.MainHook.Companion.TAG
+import java.util.Collections
+import java.util.WeakHashMap
+import java.util.concurrent.ConcurrentHashMap
 
 class ImeNavBarHooks : HookModule {
-    private val handler by lazy { Handler(Looper.getMainLooper()) }
-    private lateinit var modulePrefs: Prefs
-    
-    companion object {
-        private const val PREF_HIDE_IME_BAR = "pref_hide_ime_bar"
-        private const val IME_LAYOUT_WATCHER_KEY = "nothingxpert_ime_layout_watcher"
-    }
+    private val main by lazy { Handler(Looper.getMainLooper()) }
+    private val resourceNames = ConcurrentHashMap<Int, String>()
+    private var keyboardResources: Resources? = null
 
     override fun handleLoadPackage(lpparam: LoadPackageParam, prefs: Prefs) {
-        modulePrefs = prefs
-        if (lpparam.packageName == "com.google.android.inputmethod.latin") {
-            installHideImeBarHook(lpparam)
-        }
-    }
-
-    private fun log(msg: String) {
-        XposedBridge.log("$TAG [ImeNavBarHooks] $msg")
-    }
-
-    private inline fun safeHook(description: String, block: () -> Unit) {
-        try {
-            block()
-        } catch (t: Throwable) {
-            log("$description failed: $t")
-        }
-    }
-
-    private fun isHideImeBarEnabled(): Boolean {
-        modulePrefs.forceReload()
-        return modulePrefs.getBoolean(PREF_HIDE_IME_BAR, false)
-    }
-
-    private fun installHideImeBarHook(lpparam: LoadPackageParam) {
-        safeHook("InputMethodService universal IME bar hooks") {
-            val imsClass = InputMethodService::class.java
-
-            XposedHelpers.findAndHookMethod(
-                imsClass,
-                "onWindowShown",
-                object : XC_MethodHook() {
-                    override fun afterHookedMethod(param: MethodHookParam) {
-                        if (!isHideImeBarEnabled()) return
-                        val ims = param.thisObject
-                        handler.post {
-                            hideImeSwitcher(ims)
-                            ensureImeLayoutWatcher(ims)
-                        }
-                    }
-                }
-            )
-
-            XposedHelpers.findAndHookMethod(
-                imsClass,
-                "onStartInputView",
-                EditorInfo::class.java,
-                Boolean::class.javaPrimitiveType,
-                object : XC_MethodHook() {
-                    override fun afterHookedMethod(param: MethodHookParam) {
-                        if (!isHideImeBarEnabled()) return
-                        val ims = param.thisObject
-                        handler.post {
-                            hideImeSwitcher(ims)
-                            ensureImeLayoutWatcher(ims)
-                        }
-                    }
-                }
-            )
-
-            try {
-                XposedHelpers.findAndHookMethod(
-                    imsClass,
-                    "onComputeInsets",
-                    InputMethodService.Insets::class.java,
-                    object : XC_MethodHook() {
-                        override fun afterHookedMethod(param: MethodHookParam) {
-                            if (!isHideImeBarEnabled()) return
-                            try {
-                                val insets = param.args[0]
-                                XposedHelpers.setIntField(
-                                    insets,
-                                    "contentTopInsets",
-                                    XposedHelpers.getIntField(insets, "visibleTopInsets")
-                                )
-                                XposedHelpers.setIntField(insets, "touchableInsets", 0)
-                            } catch (t: Throwable) {
-                                log("Failed to adjust IME insets: $t")
-                            }
-                        }
-                    }
-                )
-            } catch (t: Throwable) {
-                log("onComputeInsets hook failed: ${t.message}")
-            }
-            log("IME bar hider installed using InputMethodService base hooks")
-        }
-
-        safeHook("Gboard InputView padding override") {
-            val inputViewClass = XposedHelpers.findClassIfExists(
-                "com.google.android.libraries.inputmethod.inputview.InputView",
-                lpparam.classLoader
-            )
-            if (inputViewClass != null) {
-                XposedHelpers.findAndHookMethod(
-                    View::class.java,
-                    "setPadding",
-                    Int::class.javaPrimitiveType,
-                    Int::class.javaPrimitiveType,
-                    Int::class.javaPrimitiveType,
-                    Int::class.javaPrimitiveType,
-                    object : XC_MethodHook() {
-                        override fun beforeHookedMethod(param: MethodHookParam) {
-                            if (!isHideImeBarEnabled()) return
-                            if (!inputViewClass.isInstance(param.thisObject)) return
-                            val bottom = param.args[3] as? Int ?: return
-                            if (bottom == 0) return
-                            param.args[3] = 0
-                        }
-                    }
-                )
-                log("Gboard InputView padding override installed")
-            }
-        }
-    }
-
-    private fun ensureImeLayoutWatcher(ims: Any) {
-        try {
-            val dialog = XposedHelpers.callMethod(ims, "getWindow") as? android.app.Dialog ?: return
-            val decor = dialog.window?.decorView ?: return
-            val existing = XposedHelpers.getAdditionalInstanceField(decor, IME_LAYOUT_WATCHER_KEY)
-            if (existing != null) return
-
-            var isHandlingLayout = false
-            var lastLayoutCheck = 0L
-            val listener = ViewTreeObserver.OnGlobalLayoutListener {
-                if (!isHideImeBarEnabled()) return@OnGlobalLayoutListener
-                if (isHandlingLayout) return@OnGlobalLayoutListener
-                val now = android.os.SystemClock.uptimeMillis()
-                if (now - lastLayoutCheck < 100) return@OnGlobalLayoutListener
-                lastLayoutCheck = now
-                isHandlingLayout = true
-                try {
-                    hideImeSwitcher(ims)
-                } finally {
-                    isHandlingLayout = false
-                }
-            }
-            decor.viewTreeObserver.addOnGlobalLayoutListener(listener)
-            XposedHelpers.setAdditionalInstanceField(decor, IME_LAYOUT_WATCHER_KEY, listener)
-            decor.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-                override fun onViewAttachedToWindow(v: View) = Unit
-
-                override fun onViewDetachedFromWindow(v: View) {
-                    val stored = XposedHelpers.getAdditionalInstanceField(v, IME_LAYOUT_WATCHER_KEY)
-                        as? ViewTreeObserver.OnGlobalLayoutListener
-                    if (stored != null && v.viewTreeObserver.isAlive) {
-                        v.viewTreeObserver.removeOnGlobalLayoutListener(stored)
-                    }
-                    XposedHelpers.removeAdditionalInstanceField(v, IME_LAYOUT_WATCHER_KEY)
-                    v.removeOnAttachStateChangeListener(this)
+        // Equivalent to disabling config_imeDrawsImeNavBar in a framework overlay.
+        // The keyboard, IMMS and SystemUI must agree who draws the navigation area.
+        XposedHelpers.findAndHookMethod(Resources::class.java, "getBoolean", Int::class.javaPrimitiveType,
+            object : XC_MethodHook() {
+                override fun afterHookedMethod(param: MethodHookParam) {
+                    if (param.hasThrowable()) return
+                    val id = param.args[0] as Int
+                    if (id ushr 24 != 1 || !prefs.getBoolean(ImeSpacePolicy.KEY, false)) return
+                    val resources = param.thisObject as Resources
+                    val name = resourceNames.getOrPut(id) { resources.getResourceEntryName(id) }
+                    if (name != "config_imeDrawsImeNavBar" && name != "config_hideNavBarForKeyboard") return
+                    // Leave the IME's decor-fit policy native. Its bottom insets are
+                    // filtered below, without changing persistent window layout flags.
+                    ImeSpacePolicy.resourceOverride(name, enabled(prefs, resources),
+                        lpparam.packageName == "com.google.android.inputmethod.latin")?.let { param.result = it }
                 }
             })
-        } catch (t: Throwable) {
-            log("Failed to install IME layout watcher: $t")
+        when (lpparam.packageName) {
+            "android" -> installSystemServer(lpparam.classLoader, prefs)
+            MainHook.PKG_SYSTEMUI -> installSystemUi(lpparam.classLoader, prefs)
+            "com.google.android.inputmethod.latin" -> installKeyboard(lpparam.classLoader, prefs)
         }
     }
 
-    private fun hideImeSwitcher(ims: Any) {
-        try {
-            val dialog = XposedHelpers.callMethod(ims, "getWindow") as? android.app.Dialog ?: return
-            val window = dialog.window ?: return
-            val decor = window.decorView
-            var anyChanged = false
-            val ids = listOf(
-                "input_method_nav_bar",
-                "input_method_nav_back",
-                "input_method_nav_ime_switcher",
-                "input_method_nav_home_handle",
-                "input_method_nav_gesture"
-            )
-            for (name in ids) {
-                val id = decor.resources.getIdentifier(name, "id", "android")
-                if (id == 0) continue
-                val v = decor.findViewById<View>(id) ?: continue
-                if (v.visibility != View.GONE) {
-                    v.visibility = View.GONE
-                    anyChanged = true
-                }
-                if (v.alpha != 0f) {
-                    v.alpha = 0f
-                    anyChanged = true
-                }
-                val lp = v.layoutParams
-                if (lp != null && lp.height != 0) {
-                    lp.height = 0
-                    v.layoutParams = lp
-                    anyChanged = true
-                }
-                if (zeroBottomPaddingUp(v)) {
-                    anyChanged = true
-                }
-            }
-            if (hideImeNavBarClasses(decor)) anyChanged = true
-            if (zeroBottomPaddingUp(decor, 6)) anyChanged = true
-            if (adjustImeInputViewPadding(decor)) anyChanged = true
-            if (stripImeBottomInset(decor)) anyChanged = true
+    private fun enabled(prefs: Prefs, resources: Resources): Boolean {
+        if (!prefs.getBoolean(ImeSpacePolicy.KEY, false)) return false
+        val id = resources.getIdentifier("config_navBarInteractionMode", "integer", "android")
+        return id != 0 && ImeSpacePolicy.active(true, resources.getInteger(id))
+    }
 
-            if (anyChanged) {
-                decor.requestLayout()
+    private fun installSystemServer(loader: ClassLoader, prefs: Prefs) {
+        val policy = XposedHelpers.findClass("com.android.server.wm.InsetsPolicy", loader)
+        val state = XposedHelpers.findClass("android.view.InsetsState", loader)
+        XposedBridge.hookAllMethods(policy, "adjustInsetsForWindow", object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable() || param.result == null || !prefs.getBoolean(ImeSpacePolicy.KEY, false)) return
+                val target = param.args[0] ?: return
+                val attrs = XposedHelpers.getObjectField(target, "mAttrs") as WindowManager.LayoutParams
+                if (attrs.type != WindowManager.LayoutParams.TYPE_INPUT_METHOD) return
+                val displayPolicy = XposedHelpers.getObjectField(param.thisObject, "mPolicy")
+                val context = XposedHelpers.callMethod(displayPolicy, "getContext") as Context
+                if (!enabled(prefs, context.resources)) return
+                val original = param.result
+                var copy: Any? = null
+                val size = XposedHelpers.callMethod(original, "sourceSize") as Int
+                for (index in size - 1 downTo 0) {
+                    val source = XposedHelpers.callMethod(original, "sourceAt", index)
+                    if (XposedHelpers.callMethod(source, "getType") != WindowInsets.Type.navigationBars()) continue
+                    if (copy == null) copy = XposedHelpers.newInstance(state, original, true)
+                    // Remove only the IME client's navbar source. Never mutate the shared
+                    // InsetsState or the application's own IME/status/cutout insets.
+                    XposedHelpers.callMethod(copy, "removeSource", XposedHelpers.callMethod(source, "getId"))
+                }
+                copy?.let { param.result = it }
             }
-        } catch (t: Throwable) {
-            log("Failed to hide IME nav bar: $t")
+        })
+        val service = XposedHelpers.findClass("com.android.server.inputmethod.InputMethodManagerService", loader)
+        val services = Collections.newSetFromMap(WeakHashMap<Any, Boolean>())
+        XposedBridge.hookAllConstructors(service, object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                synchronized(services) { services.add(param.thisObject) }
+            }
+        })
+        XposedBridge.hookAllMethods(service, "getInputMethodNavButtonFlagsLocked", object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                if (!param.hasThrowable() && param.result is Int) {
+                    val context = XposedHelpers.getObjectField(param.thisObject, "mContext") as Context
+                    param.result = ImeSpacePolicy.navFlags(param.result as Int, enabled(prefs, context.resources))
+                }
+            }
+        })
+        observe(prefs) {
+            synchronized(services) { services.toList() }.forEach { instance ->
+                try {
+                    val handler = XposedHelpers.getObjectField(instance, "mHandler") as Handler
+                    handler.post {
+                        try {
+                            val user = XposedHelpers.callStaticMethod(ActivityManager::class.java, "getCurrentUser") as Int
+                            XposedHelpers.callMethod(instance, "onUpdateResourceOverlay", user)
+                        } catch (t: Throwable) { log("Refreshing IME navigation flags", t) }
+                    }
+                } catch (t: Throwable) { log("Scheduling IME refresh", t) }
+            }
         }
     }
 
-    private fun hideImeNavBarClasses(root: View): Boolean {
-        var changed = false
-        fun visit(v: View) {
-            if (v is ViewGroup) {
-                for (i in 0 until v.childCount) {
-                    visit(v.getChildAt(i))
+    private fun installKeyboard(loader: ClassLoader, prefs: Prefs) {
+        val controller = XposedHelpers.findClass("android.inputmethodservice.NavigationBarController", loader)
+        val flags = WeakHashMap<Any, Int>()
+        val keyboards = Collections.newSetFromMap(WeakHashMap<InputMethodService, Boolean>())
+        XposedBridge.hookAllMethods(controller, "onNavButtonFlagsChanged", object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                val original = param.args[0] as Int
+                flags[param.thisObject] = original
+                param.args[0] = ImeSpacePolicy.navFlags(original, enabled(prefs, keyboardResources ?: Resources.getSystem()))
+            }
+        })
+        // Android 15+ reserves a separate IME caption inset. Hiding its View does
+        // not remove this inset; the framework controller must receive height zero.
+        val insetsController = XposedHelpers.findClass("android.view.InsetsController", loader)
+        XposedBridge.hookAllMethods(insetsController, "setImeCaptionBarInsetsHeight", object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                if (enabled(prefs, keyboardResources ?: Resources.getSystem())) param.args[0] = 0
+            }
+        })
+        val decor = XposedHelpers.findClass("com.android.internal.policy.DecorView", loader)
+        XposedHelpers.findAndHookMethod(decor, "onApplyWindowInsets", WindowInsets::class.java, object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                val view = param.thisObject as View
+                if (!enabled(prefs, view.resources)) return
+                val window = XposedHelpers.getObjectField(view, "mWindow")
+                val attrs = XposedHelpers.callMethod(window, "getAttributes") as WindowManager.LayoutParams
+                if (attrs.type != WindowManager.LayoutParams.TYPE_INPUT_METHOD) return
+                val original = param.args[0] as WindowInsets
+                val builder = WindowInsets.Builder(original)
+                for (type in listOf(WindowInsets.Type.navigationBars(), WindowInsets.Type.captionBar())) {
+                    fun withoutBottom(insets: Insets) = Insets.of(insets.left, insets.top, insets.right, 0)
+                    builder.setInsets(type, withoutBottom(original.getInsets(type)))
+                    builder.setInsetsIgnoringVisibility(type, withoutBottom(original.getInsetsIgnoringVisibility(type)))
                 }
+                param.args[0] = builder.build()
             }
-            val className = v.javaClass.name
-            val isImeNavBar = className.contains("inputmethodservice.navigationbar.NavigationBarFrame") ||
-                className.endsWith(".NavigationBarFrame") ||
-                className.contains("inputmethodservice.navigationbar.NavigationBarView") ||
-                className.endsWith(".NavigationBarView")
-            if (!isImeNavBar) return
-
-            if (v.visibility != View.GONE) {
-                v.visibility = View.GONE
-                changed = true
+        })
+        XposedBridge.hookAllMethods(InputMethodService::class.java, "onCreate", object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                val service = param.thisObject as InputMethodService
+                keyboardResources = service.resources
+                keyboards.add(service)
             }
-            if (v.alpha != 0f) {
-                v.alpha = 0f
-                changed = true
+        })
+        observe(prefs) {
+            flags.toMap().forEach { (instance, original) ->
+                try { XposedHelpers.callMethod(instance, "onNavButtonFlagsChanged", original) }
+                catch (t: Throwable) { log("Refreshing keyboard caption", t) }
             }
-            val lp = v.layoutParams
-            if (lp != null && lp.height != 0) {
-                lp.height = 0
-                v.layoutParams = lp
-                changed = true
-            }
-            if (v.paddingBottom != 0) {
-                v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, 0)
-                changed = true
+            keyboards.toList().forEach { service ->
+                service.window?.window?.decorView?.let { it.requestApplyInsets(); it.requestLayout() }
             }
         }
-        visit(root)
-        return changed
     }
 
-    private fun zeroBottomPaddingUp(view: View?, depth: Int = 3): Boolean {
-        var changed = false
-        var current: Any? = view
-        repeat(depth) {
-            val v = current as? View ?: return changed
-            if (v.paddingBottom != 0) {
-                v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, 0)
-                changed = true
+    private fun installSystemUi(loader: ClassLoader, prefs: Prefs) {
+        val type = XposedHelpers.findClass("com.android.systemui.navigationbar.views.NavigationBarView", loader)
+        val views = Collections.newSetFromMap(WeakHashMap<View, Boolean>())
+        XposedBridge.hookAllConstructors(type, object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) { views.add(param.thisObject as View) }
+        })
+        XposedHelpers.findAndHookMethod(type, "updateNavButtonIcons", object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                val view = param.thisObject as View
+                val flags = XposedHelpers.getIntField(view, "mNavbarFlags")
+                val mode = XposedHelpers.getIntField(view, "mNavBarMode")
+                if (!ImeSpacePolicy.active(prefs.getBoolean(ImeSpacePolicy.KEY, false), mode) || (flags and 2) == 0) return
+                for (getter in listOf("getBackButton", "getImeSwitchButton", "getHomeHandle")) {
+                    XposedHelpers.callMethod(XposedHelpers.callMethod(view, getter), "setVisibility", View.INVISIBLE)
+                }
+                // Recompute touch regions after hiding the buttons, so their old
+                // regions do not intercept taps on the bottom row of the keyboard.
+                XposedHelpers.callMethod(view, "notifyActiveTouchRegions")
             }
-            current = v.parent
+        })
+        observe(prefs) {
+            views.toList().forEach {
+                try { XposedHelpers.callMethod(it, "updateNavButtonIcons") }
+                catch (t: Throwable) { log("Refreshing system navigation buttons", t) }
+            }
         }
-        return changed
     }
 
-    private fun stripImeBottomInset(root: View): Boolean {
-        val navBarHeight = getNavBarHeight(root) ?: return false
-        if (root.height <= 0) return false
-        var changed = false
-        fun visit(v: View) {
-            if (v is ViewGroup) {
-                for (i in 0 until v.childCount) {
-                    visit(v.getChildAt(i))
-                }
-            }
-            val resId = v.id
-            val pkgId = (resId ushr 24) and 0xFF
-            val name = if (resId > 0 && (pkgId == 0x01 || pkgId == 0x7F)) {
-                runCatching { v.resources.getResourceEntryName(resId) }.getOrNull()?.lowercase()
-            } else null
-            val lp = v.layoutParams
-            val heightMatches = v.height == navBarHeight || lp?.height == navBarHeight
-            val nearBottom = v.bottom >= (root.height - navBarHeight - 4)
-            val nameMatches = name?.contains("nav") == true ||
-                name?.contains("gesture") == true ||
-                name?.contains("ime") == true ||
-                name?.contains("inset") == true ||
-                name?.contains("bar") == true
-            val isSpacer = v.javaClass.name.endsWith("Space")
-            val isInputView = v.javaClass.name.contains("inputview.InputView")
-            if (isInputView && v.paddingBottom != 0) {
-                if (adjustImeInputViewPadding(v)) {
-                    changed = true
-                }
-                return
-            }
-            if (nearBottom && (heightMatches || nameMatches || isSpacer)) {
-                if (v.visibility != View.GONE) {
-                    v.visibility = View.GONE
-                    changed = true
-                }
-                if (v.alpha != 0f) {
-                    v.alpha = 0f
-                    changed = true
-                }
-                if (lp != null && lp.height != 0) {
-                    lp.height = 0
-                    v.layoutParams = lp
-                    changed = true
-                }
-                if (lp is ViewGroup.MarginLayoutParams && lp.bottomMargin != 0) {
-                    lp.bottomMargin = 0
-                    v.layoutParams = lp
-                    changed = true
-                }
-                if (v.paddingBottom != 0) {
-                    v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, 0)
-                    changed = true
-                }
+    private fun observe(prefs: Prefs, refresh: () -> Unit) {
+        var previous = prefs.getBoolean(ImeSpacePolicy.KEY, false)
+        prefs.addListener {
+            val next = prefs.getBoolean(ImeSpacePolicy.KEY, false)
+            if (next != previous) {
+                previous = next
+                main.post(refresh)
             }
         }
-        visit(root)
-        if (root.paddingBottom != 0) {
-            root.setPadding(root.paddingLeft, root.paddingTop, root.paddingRight, 0)
-            changed = true
-        }
-        return changed
     }
 
-    private fun adjustImeInputViewPadding(root: View): Boolean {
-        var changed = false
-        fun visit(v: View) {
-            if (v is ViewGroup) {
-                for (i in 0 until v.childCount) {
-                    visit(v.getChildAt(i))
-                }
-            }
-            val className = v.javaClass.name
-            val isInputView = className.contains("inputview.InputView")
-            if (isInputView && v.paddingBottom != 0) {
-                v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, 0)
-                changed = true
-            }
-        }
-        visit(root)
-        return changed
-    }
-    
-    private fun getNavBarHeight(view: View): Int? {
-        val res = view.resources
-        val id = res.getIdentifier("navigation_bar_height", "dimen", "android")
-        if (id == 0) return null
-        return runCatching { res.getDimensionPixelSize(id) }.getOrNull()
+    private fun log(action: String, error: Throwable) {
+        XposedBridge.log("${MainHook.TAG} [ImeNavBarHooks] $action: ${error.message}")
     }
 }

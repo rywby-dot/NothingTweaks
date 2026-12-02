@@ -30,6 +30,10 @@ import com.souleven.nothingos.hooks.VolumeStepsHooks
 import com.souleven.nothingos.hooks.EssentialKeyHooks
 import com.souleven.nothingos.hooks.LauncherHooks
 import com.souleven.nothingos.hooks.StatusBarIconHooks
+import com.souleven.nothingos.hooks.HomeScreenColorHooks
+import com.souleven.nothingos.hooks.ReverseChargingHooks
+import com.souleven.nothingos.hooks.MaterialThemeHooks
+import com.souleven.nothingos.hooks.StatusBarOpacityHooks
 import com.souleven.nothingos.hooks.ScreenshotHooks
 import com.souleven.nothingos.hooks.ScreenOffFingerprintHooks
 import com.souleven.nothingos.hooks.ScreenOffGestureHooks
@@ -94,6 +98,10 @@ class MainHook : IXposedHookLoadPackage {
 
         val hooks = mutableListOf<Pair<String, HookModule>>()
         if (lpparam.packageName == PKG_SYSTEMUI) {
+            hooks.add("ImeNavBarHooks" to ImeNavBarHooks())
+            hooks.add("ReverseChargingHooks" to ReverseChargingHooks())
+            hooks.add("MaterialThemeHooks" to MaterialThemeHooks())
+            hooks.add("StatusBarOpacityHooks" to StatusBarOpacityHooks())
             hooks.add("ScreenOffGestureHooks" to ScreenOffGestureHooks())
             hooks.add("FeatureFlagHooks" to FeatureFlagHooks())
             hooks.add("ScreenshotHooks" to ScreenshotHooks())
@@ -120,10 +128,12 @@ class MainHook : IXposedHookLoadPackage {
             hooks.add("BackGestureKillHooks" to BackGestureKillHooks())
         }
         if (lpparam.packageName == PKG_LAUNCHER) {
+            hooks.add("HomeScreenColorHooks" to HomeScreenColorHooks())
             hooks.add("LauncherHooks" to LauncherHooks())
         }
         if (lpparam.packageName == PKG_SETTINGS) {
             XposedBridge.log("$TAG [MainHook] Hooking com.android.settings (process: ${lpparam.processName})")
+            hooks.add("ReverseChargingHooks" to ReverseChargingHooks())
             hooks.add("SettingsHooks" to SettingsHooks())
         }
         if (lpparam.packageName == "com.google.android.inputmethod.latin") {
@@ -131,6 +141,7 @@ class MainHook : IXposedHookLoadPackage {
         }
 
         if (lpparam.packageName == "android") {
+            hooks.add("ImeNavBarHooks" to ImeNavBarHooks())
             hooks.add("SystemFrameworkHooks" to SystemFrameworkHooks())
             hooks.add("BatteryCapHooks" to BatteryCapHooks())
             hooks.add("PowerButtonHooks" to PowerButtonHooks())

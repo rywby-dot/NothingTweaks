@@ -57,4 +57,19 @@
         <item>screenshot</item>
         <item>app</item>
     </string-array>
+    <string-array name="material_mode_entries">
+        <item>@string/pref_material_mode_seed</item>
+        <item>@string/pref_material_mode_families</item>
+    </string-array>
+    <string-array name="material_amoled_entries">
+        <item>@string/pref_material_amoled_off</item>
+        <item>@string/pref_material_amoled_background</item>
+        <item>@string/pref_material_amoled_all</item>
+    </string-array>
+    <string-array name="material_mode_values" translatable="false">
+        <item>seed</item><item>families</item>
+    </string-array>
+    <string-array name="material_amoled_values" translatable="false">
+        <item>off</item><item>background</item><item>all</item>
+    </string-array>
 </resources>

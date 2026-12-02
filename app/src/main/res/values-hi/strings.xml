@@ -239,4 +239,40 @@
     <string name="about_feature_summary">नए विचार या फीचर का सुझाव दें</string>
     <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Nothing OS के लिए ❤ से बनाया गया</string>
+    <string name="cat_material_theme">Material रंग</string>
+    <string name="pref_material_enabled">कस्टम सिस्टम पैलेट</string>
+    <string name="pref_material_enabled_summary">नीचे रंग चुनें और पैलेट लागू करें दबाएँ। मौजूदा सिस्टम थीम वापस लाने के लिए इसे बंद करके लागू करें।</string>
+    <string name="pref_material_mode">पैलेट मोड</string>
+    <string name="pref_material_mode_seed">एक स्रोत रंग</string>
+    <string name="pref_material_mode_families">कस्टम रंग समूह</string>
+    <string name="pref_material_seed">स्रोत रंग</string>
+    <string name="pref_material_seed_help">#RRGGBB दर्ज करें। सिस्टम सेटिंग में चुना गया रंग उपयोग करने के लिए खाली छोड़ें। सभी स्वचालित रंग समूह इसी रंग से बनेंगे।</string>
+    <string name="pref_material_automatic">स्वचालित</string>
+    <string name="pref_material_hex_error">6 हेक्स अंक दर्ज करें, जैसे #6750A4, या स्वचालित रंग के लिए खाली छोड़ें।</string>
+    <string name="pref_material_amoled">AMOLED · केवल डार्क थीम</string>
+    <string name="pref_material_amoled_off">बंद · उत्पन्न सतह रंग</string>
+    <string name="pref_material_amoled_background">काली पृष्ठभूमि · अलग रंगों वाले कार्ड</string>
+    <string name="pref_material_amoled_all">सभी सतहें काली · कार्ड पृष्ठभूमि में मिल जाते हैं</string>
+    <string name="pref_material_apply">पैलेट लागू करें</string>
+    <string name="pref_material_apply_summary">इन सेटिंग को सक्रिय सिस्टम पैलेट के रूप में सहेजें। AMOLED से Material की पृष्ठभूमि और कंटेनर बदलते हैं; ऐप के अपने रंग अपरिवर्तित रह सकते हैं।</string>
+    <string name="pref_material_apply_requested">सिस्टम पैलेट अपडेट का अनुरोध किया गया</string>
+    <string name="pref_material_primary">Primary · मुख्य एक्सेंट</string>
+    <string name="pref_material_primary_help">मुख्य एक्सेंट. #RRGGBB दर्ज करें या स्वचालित निर्माण के लिए खाली छोड़ें। यह रंगों के टोन का समूह निर्धारित करता है।</string>
+    <string name="pref_material_secondary">Secondary · अतिरिक्त एक्सेंट</string>
+    <string name="pref_material_secondary_help">अतिरिक्त एक्सेंट. #RRGGBB दर्ज करें या स्वचालित निर्माण के लिए खाली छोड़ें। यह रंगों के टोन का समूह निर्धारित करता है।</string>
+    <string name="pref_material_tertiary">Tertiary · कॉन्ट्रास्ट एक्सेंट</string>
+    <string name="pref_material_tertiary_help">कॉन्ट्रास्ट एक्सेंट. #RRGGBB दर्ज करें या स्वचालित निर्माण के लिए खाली छोड़ें। यह रंगों के टोन का समूह निर्धारित करता है।</string>
+    <string name="pref_material_neutral">Neutral · सतहें</string>
+    <string name="pref_material_neutral_help">सतहें. यहाँ काला चुनने से सभी पृष्ठभूमि काली नहीं होतीं। इसके लिए AMOLED उपयोग करें। #RRGGBB दर्ज करें या स्वचालित निर्माण के लिए खाली छोड़ें। यह रंगों के टोन का समूह निर्धारित करता है।</string>
+    <string name="pref_material_neutral_variant">Neutral Variant · आउटलाइन और सतहें</string>
+    <string name="pref_material_neutral_variant_help">आउटलाइन और सतहें. #RRGGBB दर्ज करें या स्वचालित निर्माण के लिए खाली छोड़ें। यह रंगों के टोन का समूह निर्धारित करता है।</string>
+    <string name="cat_home_colors">होम स्क्रीन के रंग</string>
+    <string name="pref_home_icon_background">ऐप आइकन की पृष्ठभूमि</string>
+    <string name="pref_home_folder_background">फ़ोल्डर की पृष्ठभूमि</string>
+    <string name="pref_home_widget_background">विजेट की पृष्ठभूमि</string>
+    <string name="pref_home_color_help">#RRGGBB दर्ज करें या सिस्टम रंग वापस लाने के लिए खाली छोड़ें। Material पैलेट से स्वतंत्र। Nothing कार्ड और सिस्टम रंगों वाले विजेट पर लागू होता है। बदलाव के बाद होम स्क्रीन पर लौटें।</string>
+    <string name="pref_reverse_charging_override" formatted="false">रिवर्स चार्जिंग की सीमा बदलें</string>
+    <string name="pref_reverse_charging_override_summary" formatted="false">सिस्टम सीमा की जगह नीचे दी गई सीमा उपयोग करें। बंद करने पर पिछली सिस्टम सीमा वापस आ जाएगी।</string>
+    <string name="pref_reverse_charging_level" formatted="false">रिवर्स चार्जिंग बंद होने की सीमा (%)</string>
+    <string name="pref_reverse_charging_level_summary" formatted="false">0 बैटरी प्रतिशत की सीमा हटाता है। 1 से 99 के मान पर उससे कम बैटरी होने पर रिवर्स चार्जिंग बंद होगी। इसे सिस्टम सेटिंग या क्विक सेटिंग से चालू करें।</string>
 </resources>

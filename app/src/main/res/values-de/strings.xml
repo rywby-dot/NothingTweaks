@@ -239,4 +239,40 @@
     <string name="about_feature_summary">Neue Ideen oder Funktionswünsche vorschlagen</string>
     <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Mit ❤ für Nothing OS gemacht</string>
+    <string name="cat_material_theme">Material-Farben</string>
+    <string name="pref_material_enabled">Eigene Systempalette</string>
+    <string name="pref_material_enabled_summary">Unten konfigurieren und Palette anwenden antippen. Zum Wiederherstellen des aktuellen Systemdesigns ausschalten und anwenden.</string>
+    <string name="pref_material_mode">Palettenmodus</string>
+    <string name="pref_material_mode_seed">Eine Ausgangsfarbe</string>
+    <string name="pref_material_mode_families">Eigene Farbfamilien</string>
+    <string name="pref_material_seed">Ausgangsfarbe</string>
+    <string name="pref_material_seed_help">#RRGGBB eingeben. Leer lassen, um die in den Systemeinstellungen gewählte Farbe zu verwenden. Daraus werden alle automatischen Familien erzeugt.</string>
+    <string name="pref_material_automatic">Automatisch</string>
+    <string name="pref_material_hex_error">6 Hex-Ziffern eingeben, etwa #6750A4, oder für Automatik leer lassen.</string>
+    <string name="pref_material_amoled">AMOLED · nur dunkles Design</string>
+    <string name="pref_material_amoled_off">Aus · erzeugte Flächenfarben</string>
+    <string name="pref_material_amoled_background">Schwarzer Hintergrund · abgestufte Karten</string>
+    <string name="pref_material_amoled_all">Alle Flächen schwarz · Karten verschmelzen mit dem Hintergrund</string>
+    <string name="pref_material_apply">Palette anwenden</string>
+    <string name="pref_material_apply_summary">Diese Einstellungen als aktive Systempalette speichern. AMOLED ändert Material-Hintergründe und Container; eigene App-Farben können unverändert bleiben.</string>
+    <string name="pref_material_apply_requested">Aktualisierung der Systempalette angefordert</string>
+    <string name="pref_material_primary">Primary · Hauptakzent</string>
+    <string name="pref_material_primary_help">Hauptakzent. #RRGGBB eingeben oder für automatische Erzeugung leer lassen. Die Farbe bestimmt eine Familie von Tonwerten.</string>
+    <string name="pref_material_secondary">Secondary · Zusätzlicher Akzent</string>
+    <string name="pref_material_secondary_help">Zusätzlicher Akzent. #RRGGBB eingeben oder für automatische Erzeugung leer lassen. Die Farbe bestimmt eine Familie von Tonwerten.</string>
+    <string name="pref_material_tertiary">Tertiary · Kontrastakzent</string>
+    <string name="pref_material_tertiary_help">Kontrastakzent. #RRGGBB eingeben oder für automatische Erzeugung leer lassen. Die Farbe bestimmt eine Familie von Tonwerten.</string>
+    <string name="pref_material_neutral">Neutral · Flächen</string>
+    <string name="pref_material_neutral_help">Flächen. Schwarz erzwingt hier keine schwarzen Hintergründe. Dafür AMOLED verwenden. #RRGGBB eingeben oder für automatische Erzeugung leer lassen. Die Farbe bestimmt eine Familie von Tonwerten.</string>
+    <string name="pref_material_neutral_variant">Neutral Variant · Konturen und Flächen</string>
+    <string name="pref_material_neutral_variant_help">Konturen und Flächen. #RRGGBB eingeben oder für automatische Erzeugung leer lassen. Die Farbe bestimmt eine Familie von Tonwerten.</string>
+    <string name="cat_home_colors">Farben des Startbildschirms</string>
+    <string name="pref_home_icon_background">Hintergrund der App-Symbole</string>
+    <string name="pref_home_folder_background">Ordnerhintergrund</string>
+    <string name="pref_home_widget_background">Widget-Hintergrund</string>
+    <string name="pref_home_color_help">#RRGGBB eingeben oder für die Systemfarbe leer lassen. Unabhängig von der Material-Palette. Gilt für Nothing-Karten und Widgets mit Systemfarben. Danach zum Startbildschirm zurückkehren.</string>
+    <string name="pref_reverse_charging_override" formatted="false">Grenze für umgekehrtes Laden ersetzen</string>
+    <string name="pref_reverse_charging_override_summary" formatted="false">Den unteren Schwellenwert statt der Systemgrenze verwenden. Beim Ausschalten wird der vorherige Systemwert wiederhergestellt.</string>
+    <string name="pref_reverse_charging_level" formatted="false">Abschaltgrenze für umgekehrtes Laden (%)</string>
+    <string name="pref_reverse_charging_level_summary" formatted="false">0 deaktiviert die Akkustandsgrenze. Werte von 1 bis 99 stoppen das umgekehrte Laden unter diesem Prozentwert. In den Systemeinstellungen oder Schnelleinstellungen einschalten.</string>
 </resources>

@@ -239,4 +239,40 @@
     <string name="about_feature_summary">提出新想法或功能需求</string>
     <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">为 Nothing OS 倾心❤打造</string>
+    <string name="cat_material_theme">Material 配色</string>
+    <string name="pref_material_enabled">自定义系统调色板</string>
+    <string name="pref_material_enabled_summary">在下方设置后点击“应用调色板”。关闭后再应用可恢复当前系统主题。</string>
+    <string name="pref_material_mode">调色板模式</string>
+    <string name="pref_material_mode_seed">单个源颜色</string>
+    <string name="pref_material_mode_families">自定义色系</string>
+    <string name="pref_material_seed">源颜色</string>
+    <string name="pref_material_seed_help">输入 #RRGGBB。留空则使用系统设置中选择的颜色。生成器会根据此颜色生成所有自动色系。</string>
+    <string name="pref_material_automatic">自动</string>
+    <string name="pref_material_hex_error">请输入6位十六进制数字，例如 #6750A4，或留空以自动生成。</string>
+    <string name="pref_material_amoled">AMOLED · 仅深色主题</string>
+    <string name="pref_material_amoled_off">关闭 · 使用生成的表面颜色</string>
+    <string name="pref_material_amoled_background">黑色背景 · 保留卡片色调</string>
+    <string name="pref_material_amoled_all">所有表面纯黑 · 卡片与背景融为一体</string>
+    <string name="pref_material_apply">应用调色板</string>
+    <string name="pref_material_apply_summary">将这些设置保存为当前系统调色板。AMOLED 会修改 Material 背景和容器颜色；应用自定义的颜色可能保持不变。</string>
+    <string name="pref_material_apply_requested">已请求更新系统调色板</string>
+    <string name="pref_material_primary">Primary · 主强调色</string>
+    <string name="pref_material_primary_help">主强调色. 输入 #RRGGBB，或留空以自动生成。此设置定义一组色调。</string>
+    <string name="pref_material_secondary">Secondary · 辅助强调色</string>
+    <string name="pref_material_secondary_help">辅助强调色. 输入 #RRGGBB，或留空以自动生成。此设置定义一组色调。</string>
+    <string name="pref_material_tertiary">Tertiary · 对比强调色</string>
+    <string name="pref_material_tertiary_help">对比强调色. 输入 #RRGGBB，或留空以自动生成。此设置定义一组色调。</string>
+    <string name="pref_material_neutral">Neutral · 表面</string>
+    <string name="pref_material_neutral_help">表面. 此处选择黑色不会强制背景变黑。请使用 AMOLED 模式。输入 #RRGGBB，或留空以自动生成。此设置定义一组色调。</string>
+    <string name="pref_material_neutral_variant">Neutral Variant · 轮廓与表面</string>
+    <string name="pref_material_neutral_variant_help">轮廓与表面. 输入 #RRGGBB，或留空以自动生成。此设置定义一组色调。</string>
+    <string name="cat_home_colors">主屏幕颜色</string>
+    <string name="pref_home_icon_background">应用图标背景</string>
+    <string name="pref_home_folder_background">文件夹背景</string>
+    <string name="pref_home_widget_background">小组件背景</string>
+    <string name="pref_home_color_help">输入 #RRGGBB，或留空以恢复系统颜色。独立于 Material 调色板。适用于 Nothing 卡片和使用系统颜色的小组件。修改后请返回主屏幕。</string>
+    <string name="pref_reverse_charging_override" formatted="false">替换反向充电限制</string>
+    <string name="pref_reverse_charging_override_summary" formatted="false">使用下方阈值替代系统限制。关闭后恢复之前的系统阈值。</string>
+    <string name="pref_reverse_charging_level" formatted="false">反向充电停止阈值 (%)</string>
+    <string name="pref_reverse_charging_level_summary" formatted="false">0 表示不限制电量百分比。1 至 99 表示电量低于该百分比时停止反向充电。请在系统设置或快捷设置中开启反向充电。</string>
 </resources>
