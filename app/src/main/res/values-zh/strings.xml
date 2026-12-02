@@ -26,6 +26,8 @@
     <string name="dialog_select_app">选择应用</string>
     <string name="search_apps">搜索应用…</string>
     <string name="no_apps_found">未找到应用</string>
+    <string name="search_features">搜索功能</string>
+    <string name="no_features_found">没有匹配的功能</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">锁屏</string>
@@ -73,8 +75,6 @@
     <string name="pref_max_notif_icons_title">通知图标数量限制</string>
     <string name="pref_max_notif_icons_summary">在状态栏和息屏显示(AOD)上显示的最大通知图标数量。留空则使用默认值。</string>
 
-    <string name="pref_reduce_edge_padding_title">减小边缘边距</string>
-    <string name="pref_reduce_edge_padding_summary">减小状态栏左右两端的空白区域。</string>
     <string name="pref_status_bar_padding_title">状态栏边缘边距</string>
     <string name="pref_status_bar_padding_summary">完全向左滑动以设为默认</string>
     <string name="status_bar_padding_default">默认</string>
@@ -140,8 +140,6 @@
     <string name="pref_watermark_desc">默认关闭。开启后，会在每张截屏上绘制 "SN:" + 您的设备序列号。</string>
 
     <string name="pref_record_limit">录屏质量</string>
-    <string name="pref_record_limit_desc">强制限制 ScreenMediaRecorder 的分辨率或帧率。关闭则保持系统默认行为。</string>
-    
     <string name="record_limit_off">关闭 — 保持默认</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -157,7 +155,6 @@
 
     <string name="pref_fp_color">自定义颜色</string>
     <string name="pref_fp_color_desc">当随机变色关闭时使用的固定颜色。</string>
-
     <!-- Device Features -->
     <string name="cat_features">设备功能</string>
 
@@ -195,6 +192,15 @@
     <string name="volume_steps_default">默认</string>
     <string name="pref_skip_hidden_apps_auth_title">直接解锁隐藏应用</string>
     <string name="pref_skip_hidden_apps_auth_summary">无需指纹或密码即可打开隐藏应用抽屉</string>
+    <string name="icon_pack_apps_title">非单色图标</string>
+    <string name="icon_pack_apps_summary">选中的应用保留原始图标，其余应用使用单色图标。</string>
+    <string name="icon_pack_monochrome_requirement">无单色图标</string>
+    <string name="icon_pack_select_all">全选</string>
+    <string name="icon_pack_deselect_all">取消全选</string>
+    <string name="icon_pack_filter_native">隐藏多余项</string>
+    <string name="icon_pack_preview">预览单色图标</string>
+    <string name="icon_pack_preview_off">恢复原始图标</string>
+    <string name="icon_pack_load_error">无法加载应用列表</string>
 
     <string name="pref_hide_statusbar_icons">隐藏更多状态栏图标</string>
     <string name="pref_hide_statusbar_icons_desc">实时选择要隐藏的额外状态栏图标。</string>
@@ -209,7 +215,6 @@
     <string name="pref_screenshot_disable_flash_desc">截取屏幕截图时禁用白色闪屏动画。</string>
 
     <!-- Essential key -->
-    <string name="pref_essential_key_header">Essential 键</string>
     <string name="pref_essential_single_title">Essential 键：单按</string>
     <string name="pref_essential_double_title">Essential 键：双按</string>
     <string name="pref_essential_triple_title">Essential 键：三按</string>
@@ -275,4 +280,9 @@
     <string name="pref_reverse_charging_override_summary" formatted="false">使用下方阈值替代系统限制。关闭后恢复之前的系统阈值。</string>
     <string name="pref_reverse_charging_level" formatted="false">反向充电停止阈值 (%)</string>
     <string name="pref_reverse_charging_level_summary" formatted="false">0 表示不限制电量百分比。1 至 99 表示电量低于该百分比时停止反向充电。请在系统设置或快捷设置中开启反向充电。</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">未授予 Root 权限</string>
+    <string name="toast_browser_unavailable">无法打开浏览器</string>
+    <string name="toast_settings_scope">已集成到设置中。（请确保在 LSPosed 作用域中勾选“设置”）</string>
+    <string name="toast_reboot_required">请重启手机以启用此功能。</string>
 </resources>

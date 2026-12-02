@@ -26,6 +26,8 @@
     <string name="dialog_select_app">アプリを選択</string>
     <string name="search_apps">アプリを検索…</string>
     <string name="no_apps_found">アプリが見つかりません</string>
+    <string name="search_features">機能を検索</string>
+    <string name="no_features_found">一致する機能はありません</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">ロック画面</string>
@@ -73,8 +75,6 @@
     <string name="pref_max_notif_icons_title">通知アイコンの制限</string>
     <string name="pref_max_notif_icons_summary">ステータスバーとAODに表示する通知アイコンの最大数。デフォルトのままにする場合は空白にしてください。</string>
 
-    <string name="pref_reduce_edge_padding_title">端の余白を減らす</string>
-    <string name="pref_reduce_edge_padding_summary">ステータスバーの左右の端の空白部分を減らします。</string>
     <string name="pref_status_bar_padding_title">ステータスバーの端の余白</string>
     <string name="pref_status_bar_padding_summary">左端にスライドするとデフォルト</string>
     <string name="status_bar_padding_default">デフォルト</string>
@@ -140,8 +140,6 @@
     <string name="pref_watermark_desc">デフォルトではオフです。オンにすると、すべてのスクリーンショットに「SN:」+デバイスのシリアル番号が描画されます。</string>
 
     <string name="pref_record_limit">画面録画の画質</string>
-    <string name="pref_record_limit_desc">ScreenMediaRecorderの解像度またはフレームレートの制限を強制します。オフの場合、デフォルトの動作は変更されません。</string>
-    
     <string name="record_limit_off">オフ — デフォルトのまま</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -157,7 +155,6 @@
 
     <string name="pref_fp_color">カスタムカラー</string>
     <string name="pref_fp_color_desc">ランダムがオフの場合に使用されます。</string>
-
     <!-- Device Features -->
     <string name="cat_features">デバイス機能</string>
 
@@ -195,6 +192,15 @@
     <string name="volume_steps_default">デフォルト</string>
     <string name="pref_skip_hidden_apps_auth_title">非表示アプトを直接ロック解除</string>
     <string name="pref_skip_hidden_apps_auth_summary">指紋やパスコードを要求せずに非表示アプリドロワーを開く</string>
+    <string name="icon_pack_apps_title">非モノクロアイコン</string>
+    <string name="icon_pack_apps_summary">選んだアプリは元のアイコンを維持し、それ以外はモノクロになります。</string>
+    <string name="icon_pack_monochrome_requirement">モノクロアイコンなし</string>
+    <string name="icon_pack_select_all">すべて選択</string>
+    <string name="icon_pack_deselect_all">すべて選択解除</string>
+    <string name="icon_pack_filter_native">不要なものを非表示</string>
+    <string name="icon_pack_preview">モノクロアイコンを表示</string>
+    <string name="icon_pack_preview_off">元のアイコンに戻す</string>
+    <string name="icon_pack_load_error">アプリ一覧を読み込めませんでした</string>
 
     <string name="pref_hide_statusbar_icons">さらにステータスバーアイコンを非表示</string>
     <string name="pref_hide_statusbar_icons_desc">リアルタイムで非表示にするステータスバーアイコンを選択します。</string>
@@ -209,7 +215,6 @@
     <string name="pref_screenshot_disable_flash_desc">スクリーンショット撮影時の白い画面フラッシュを無効にします。</string>
 
     <!-- Essential key -->
-    <string name="pref_essential_key_header">エッセンシャルキー</string>
     <string name="pref_essential_single_title">エッセンシャルキー: 1回押し</string>
     <string name="pref_essential_double_title">エッセンシャルキー: 2回押し</string>
     <string name="pref_essential_triple_title">エッセンシャルキー: 3回押し</string>
@@ -275,4 +280,9 @@
     <string name="pref_reverse_charging_override_summary" formatted="false">システムの制限の代わりに下の値を使用します。無効にすると以前のシステム値に戻ります。</string>
     <string name="pref_reverse_charging_level" formatted="false">リバース充電の停止残量 (%)</string>
     <string name="pref_reverse_charging_level_summary" formatted="false">0 は残量による制限なしです。1～99 はその割合未満になるとリバース充電を停止します。システム設定またはクイック設定で充電を有効にしてください。</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">ルート権限が許可されていません</string>
+    <string name="toast_browser_unavailable">ブラウザを開けません</string>
+    <string name="toast_settings_scope">設定に統合されました。（LSPosedのスコープで「設定」がオンになっていることを確認してください）</string>
+    <string name="toast_reboot_required">この機能を有効にするには、スマートフォンを再起動してください。</string>
 </resources>

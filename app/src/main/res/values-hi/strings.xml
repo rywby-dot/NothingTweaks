@@ -26,6 +26,8 @@
     <string name="dialog_select_app">एप्लिकेशन चुनें</string>
     <string name="search_apps">ऐप्स खोजें…</string>
     <string name="no_apps_found">कोई ऐप नहीं मिला</string>
+    <string name="search_features">सुविधाएँ खोजें</string>
+    <string name="no_features_found">कोई मेल खाती सुविधा नहीं</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">लॉकस्क्रीन</string>
@@ -73,8 +75,6 @@
     <string name="pref_max_notif_icons_title">नोटिफ़िकेशन आइकन की सीमा</string>
     <string name="pref_max_notif_icons_summary">स्टेटस बार और AOD में दिखाने के लिए नोटिफ़िकेशन आइकन की अधिकतम संख्या। डिफ़ॉल्ट के लिए खाली छोड़ दें।</string>
 
-    <string name="pref_reduce_edge_padding_title">किनारे की पैडिंग कम करें</string>
-    <string name="pref_reduce_edge_padding_summary">स्टेटस बार के बाएँ और दाएँ किनारों पर खाली जगह को कम करता है।</string>
     <string name="pref_status_bar_padding_title">स्टेटस बार किनारे की पैडिंग</string>
     <string name="pref_status_bar_padding_summary">डिफ़ॉल्ट के लिए पूरा बाईं ओर स्लाइड करें</string>
     <string name="status_bar_padding_default">डिफ़ॉल्ट</string>
@@ -140,8 +140,6 @@
     <string name="pref_watermark_desc">डिफ़ॉल्ट रूप से बंद। इसे चालू करने पर हर स्क्रीनशॉट पर "SN:" + आपके डिवाइस का सीरियल नंबर लिखा जाएगा।</string>
 
     <string name="pref_record_limit">स्क्रीन रिकॉर्डर क्वालिटी</string>
-    <string name="pref_record_limit_desc">ScreenMediaRecorder में रिज़ॉल्यूशन या फ्रेम-रेट सीमा लागू करता है। बंद रखने पर डिफ़ॉल्ट व्यवहार रहता है।</string>
-    
     <string name="record_limit_off">बंद — डिफ़ॉल्ट रखें</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -157,7 +155,6 @@
 
     <string name="pref_fp_color">कस्टम रंग</string>
     <string name="pref_fp_color_desc">यादृच्छिक बंद होने पर उपयोग किया जाता है।</string>
-
     <!-- Device Features -->
     <string name="cat_features">डिवाइस की विशेषताएं</string>
 
@@ -195,6 +192,15 @@
     <string name="volume_steps_default">डिफ़ॉल्ट</string>
     <string name="pref_skip_hidden_apps_auth_title">छिपे हुए ऐप्स सीधे अनलौक करें</string>
     <string name="pref_skip_hidden_apps_auth_summary">फ़िंगरप्रिंट या पासकोड के बिना छिपा हुआ ऐप ड्रॉअर खोलें</string>
+    <string name="icon_pack_apps_title">गैर-मोनोक्रोम आइकन</string>
+    <string name="icon_pack_apps_summary">चुने गए ऐप्स अपना मूल आइकन रखते हैं, बाकी मोनोक्रोम हो जाते हैं।</string>
+    <string name="icon_pack_monochrome_requirement">कोई मोनोक्रोम आइकन नहीं</string>
+    <string name="icon_pack_select_all">सभी चुनें</string>
+    <string name="icon_pack_deselect_all">सभी अचयनित करें</string>
+    <string name="icon_pack_filter_native">अनावश्यक छिपाएँ</string>
+    <string name="icon_pack_preview">मोनोक्रोम आइकन देखें</string>
+    <string name="icon_pack_preview_off">मूल आइकन पर वापस</string>
+    <string name="icon_pack_load_error">ऐप सूची लोड नहीं हो सकी</string>
 
     <string name="pref_hide_statusbar_icons">और स्टेटस बार आइकन छुपाएं</string>
     <string name="pref_hide_statusbar_icons_desc">रियल-टाइम में छुपाने के लिए अतिरिक्त स्टेटस बार आइकन चुनें।</string>
@@ -209,7 +215,6 @@
     <string name="pref_screenshot_disable_flash_desc">स्क्रीनशॉट लेते समय सफ़ेद स्क्रीन फ़्लैश को अक्षम करें।</string>
 
     <!-- Essential key -->
-    <string name="pref_essential_key_header">एसेंशियल की</string>
     <string name="pref_essential_single_title">एसेंशियल की: एक बार दबाएं</string>
     <string name="pref_essential_double_title">एसेंशियल की: दो बार दबाएं</string>
     <string name="pref_essential_triple_title">एसेंशियल की: तीन बार दबाएं</string>
@@ -275,4 +280,9 @@
     <string name="pref_reverse_charging_override_summary" formatted="false">सिस्टम सीमा की जगह नीचे दी गई सीमा उपयोग करें। बंद करने पर पिछली सिस्टम सीमा वापस आ जाएगी।</string>
     <string name="pref_reverse_charging_level" formatted="false">रिवर्स चार्जिंग बंद होने की सीमा (%)</string>
     <string name="pref_reverse_charging_level_summary" formatted="false">0 बैटरी प्रतिशत की सीमा हटाता है। 1 से 99 के मान पर उससे कम बैटरी होने पर रिवर्स चार्जिंग बंद होगी। इसे सिस्टम सेटिंग या क्विक सेटिंग से चालू करें।</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">रूट अनुमति नहीं दी गई</string>
+    <string name="toast_browser_unavailable">ब्राउज़र खोलने में असमर्थ</string>
+    <string name="toast_settings_scope">सेटिंग्स में एकीकृत। (सुनिश्चित करें कि LSPosed स्कोप में \'सेटिंग्स\' चयनित है)</string>
+    <string name="toast_reboot_required">इस सुविधा को सक्षम करने के लिए कृपया अपना फ़ोन पुनः चालू करें।</string>
 </resources>

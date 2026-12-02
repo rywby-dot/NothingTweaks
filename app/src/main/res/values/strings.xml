@@ -26,6 +26,8 @@
     <string name="dialog_select_app">Select Application</string>
     <string name="search_apps">Search apps…</string>
     <string name="no_apps_found">No apps found</string>
+    <string name="search_features">Search features</string>
+    <string name="no_features_found">No matching features</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Lockscreen</string>
@@ -73,8 +75,6 @@
     <string name="pref_max_notif_icons_title">Notification Icon Limit</string>
     <string name="pref_max_notif_icons_summary">Maximum number of notification icons to show in the status bar and AOD. Leave blank for default.</string>
 
-    <string name="pref_reduce_edge_padding_title">Reduce Edge Padding</string>
-    <string name="pref_reduce_edge_padding_summary">Reduces the empty space at the left and right edges of the status bar.</string>
     <string name="pref_status_bar_padding_title">Status bar edge padding</string>
     <string name="pref_status_bar_padding_summary">Slide complete left for default</string>
     <string name="status_bar_padding_default">Default</string>
@@ -139,8 +139,6 @@
     <string name="pref_watermark_desc">Off by default. Turning it on draws "SN:" + your device serial onto every screenshot.</string>
 
     <string name="pref_record_limit">Screen Recorder Quality</string>
-    <string name="pref_record_limit_desc">Forces a resolution or frame-rate clamp in ScreenMediaRecorder. Off leaves stock behaviour untouched.</string>
-    
     <string name="record_limit_off">Off — leave stock</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -155,8 +153,7 @@
     <string name="pref_fp_random_desc">A fresh colour each time you touch the sensor. Turn this off to choose your own colour below.</string>
 
     <string name="pref_fp_color">Custom colour</string>
-    <string name="pref_fp_color_desc">Used when random is off.</string>
-
+    <string name="pref_fp_color_desc">Used when random colour is off.</string>
     <!-- Device Features -->
     <string name="cat_features">Device Features</string>
 
@@ -195,6 +192,15 @@
 
     <string name="pref_skip_hidden_apps_auth_title">Unlock hidden apps directly</string>
     <string name="pref_skip_hidden_apps_auth_summary">Open hidden apps drawer without asking for biometrics.</string>
+    <string name="icon_pack_apps_title">Non-monochrome icons</string>
+    <string name="icon_pack_apps_summary">Keep the original icon for the apps you pick. Everything else goes monochrome.</string>
+    <string name="icon_pack_monochrome_requirement">No monochrome icon</string>
+    <string name="icon_pack_select_all">Select all</string>
+    <string name="icon_pack_deselect_all">Deselect all</string>
+    <string name="icon_pack_filter_native">Hide unnecessary</string>
+    <string name="icon_pack_preview">Preview monochrome icons</string>
+    <string name="icon_pack_preview_off">Back to original icons</string>
+    <string name="icon_pack_load_error">Could not load the app list</string>
 
     <string name="pref_hide_statusbar_icons">Hide more status bar icons</string>
     <string name="pref_hide_statusbar_icons_desc">Choose additional status bar icons to hide in real time.</string>
@@ -213,7 +219,6 @@
     <string name="pref_screen_off_gesture_guard_desc">Prevent lockscreen gestures and tap-to-wake during the screen-off transition. Fingerprint unlock remains available.</string>
 
     <!-- Essential key -->
-    <string name="pref_essential_key_header">Essential Key</string>
     <string name="pref_essential_single_title">Essential key: Single press</string>
     <string name="pref_essential_double_title">Essential key: Double press</string>
     <string name="pref_essential_triple_title">Essential key: Triple press</string>
@@ -281,4 +286,9 @@
     <string name="pref_reverse_charging_override_summary" formatted="false">Use the threshold below instead of the system limit. Turning this off restores the previous system threshold.</string>
     <string name="pref_reverse_charging_level" formatted="false">Reverse charging cutoff (%)</string>
     <string name="pref_reverse_charging_level_summary" formatted="false">0 disables the battery-percentage cutoff. A value from 1 to 99 stops reverse charging below that percentage. Turn reverse charging on in system settings or Quick Settings.</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Root permission not granted</string>
+    <string name="toast_browser_unavailable">Unable to open browser</string>
+    <string name="toast_settings_scope">Integrated into Settings. (Make sure \'Settings\' is checked in LSPosed scope)</string>
+    <string name="toast_reboot_required">Please reboot your phone to enable this feature.</string>
 </resources>
