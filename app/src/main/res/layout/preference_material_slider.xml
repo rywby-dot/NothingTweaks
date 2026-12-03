@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.NothingTweaks.Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp" android:layout_marginVertical="0dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@android:id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="@color/nt_preference_title_color" />
+        <TextView android:id="@android:id/summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:textAppearance="?attr/textAppearanceBodyMedium" android:textColor="@color/nt_preference_summary_color" />
+        <TextView android:id="@+id/slider_value" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="end" android:textAppearance="?attr/textAppearanceLabelLarge" android:textColor="@color/nt_preference_value_color" />
+        <com.google.android.material.slider.Slider android:id="@+id/material_slider" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,6 +1,6 @@
 <resources>
     <!-- App & Status -->
-    <string name="app_name">Nothing Tweaks</string>
+    <string name="app_name">NothingTweaks_Fork</string>
     <string name="status_active">Modül etkin</string>
     <string name="status_inactive">Modül etkin değil</string>
     <string name="status_active_desc">Hook\'lar başarıyla yüklendi.</string>
@@ -239,10 +239,10 @@
     <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
     <string name="about_issue_title">Sorun Bildir</string>
     <string name="about_issue_summary">GitHub üzerinden hata raporu gönderin</string>
-    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_issue_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
     <string name="about_feature_title">Özellik İsteğinde Bulun</string>
     <string name="about_feature_summary">Yeni fikirler veya özellik istekleri önerin</string>
-    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_feature_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Nothing OS için ❤ ile yapıldı</string>
     <string name="cat_material_theme">Material renkleri</string>
     <string name="pref_material_enabled">Özel sistem paleti</string>
@@ -305,4 +305,25 @@
     <string name="charging_schedule_notification_text">Sınır: %1$d%%, %2$s saatine kadar</string>
     <string name="charging_schedule_notification_details">Normal şarja devam etmek için bu aralığı bir kez kapatın. Nothing OS şarj sınırı geçerli olmaya devam eder.</string>
     <string name="charging_schedule_notification_skip">Bu kez kapat</string>
+
+    <!-- Application appearance and credits -->
+    <string name="app_settings_title">Uygulama ayarları</string>
+    <string name="app_appearance_title">Görünüm</string>
+    <string name="app_monet_title">Sistem renklerini kullan (Monet)</string>
+    <string name="app_monet_summary">Sistemin Material paletini kullan.</string>
+    <string name="app_accent_title">Vurgu rengi</string>
+    <string name="app_accent_help">Material 3 bu temel renkten uyumlu açık ve koyu renkler oluşturur.</string>
+    <string name="app_accent_error">Altı haneli bir HEX renk girin: #RRGGBB.</string>
+    <string name="app_amoled_title">AMOLED arka plan</string>
+    <string name="app_amoled_summary">Tamamen siyah arka planlı koyu temayı kullan.</string>
+    <string name="app_version_title">Sürüm</string>
+    <string name="app_fork_credit">rywby tarafından çatallandı</string>
+    <string name="app_original_project">Orijinal proje</string>
+    <string name="app_description">Nothing OS için root özelleştirmeleri.</string>
+    <string name="color_system_default">Sistem rengi</string>
+    <string name="color_preview">Önizleme</string>
+    <string name="color_hex_error">#AARRGGBB veya #RRGGBB girin.</string>
+    <string name="navigate_up">Geri</string>
+    <string name="search_settings">Ayarları ara</string>
+    <string name="search_settings_hint">Bir ayarın adını veya açıklamasını girin</string>
 </resources>

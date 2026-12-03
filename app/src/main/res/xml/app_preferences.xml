@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory app:title="@string/app_appearance_title">
+        <SwitchPreferenceCompat app:key="app_monet" app:title="@string/app_monet_title"
+            app:summary="@string/app_monet_summary" app:defaultValue="true" app:disableDependentsState="true" />
+        <com.souleven.nothingos.ui.ColorPreference app:key="app_accent" app:title="@string/app_accent_title"
+            app:defaultValue="#D71921" app:allowAlpha="false" app:dependency="app_monet" />
+        <SwitchPreferenceCompat app:key="app_amoled" app:title="@string/app_amoled_title"
+            app:summary="@string/app_amoled_summary" app:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/about_category_title">
+        <Preference app:title="@string/app_name" app:summary="@string/app_description" app:selectable="false" />
+        <Preference app:key="app_version" app:title="@string/app_version_title" app:selectable="false" />
+        <Preference app:key="app_source" app:title="@string/about_source_title" app:summary="@string/about_source_summary" />
+        <Preference app:key="app_original" app:title="@string/app_original_project" app:summary="@string/about_developer_handle" />
+        <Preference app:key="app_issues" app:title="@string/about_issue_title" app:summary="@string/about_issue_summary" />
+        <Preference app:key="app_features" app:title="@string/about_feature_title" app:summary="@string/about_feature_summary" />
+        <Preference app:key="app_developer" app:title="@string/about_developer_name" app:summary="@string/about_developer_handle" />
+        <Preference app:key="app_fork" app:title="@string/app_fork_credit" app:summary="@string/app_fork_profile" />
+    </PreferenceCategory>
+</PreferenceScreen>

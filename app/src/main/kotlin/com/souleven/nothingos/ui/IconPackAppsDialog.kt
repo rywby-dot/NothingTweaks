@@ -10,10 +10,9 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.os.Process
 import android.view.View
-import android.widget.ImageButton
+import com.google.android.material.button.MaterialButton
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.core.content.ContextCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
@@ -97,10 +96,10 @@ internal class IconPackAppsDialog : DialogFragment() {
 
         var previewOn = false
         fun setupPreview(button: View) {
-            val image = button as? ImageButton
+            val image = button as? MaterialButton
             fun applyPreview() {
                 adapter.setMonochromePreview(previewOn)
-                image?.setImageResource(
+                image?.setIconResource(
                     if (previewOn) R.drawable.ic_icon_pack_preview else R.drawable.ic_icon_pack_preview_off
                 )
                 button.contentDescription = context.getString(
@@ -144,7 +143,7 @@ internal class IconPackAppsDialog : DialogFragment() {
         }
 
         val dialog = MaterialAlertDialogBuilder(context)
-            .setBackground(ContextCompat.getDrawable(context, R.drawable.dialog_background))
+
             .setView(view)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(android.R.string.ok) { _, _ ->

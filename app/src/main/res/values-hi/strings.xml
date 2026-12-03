@@ -1,6 +1,6 @@
 <resources>
     <!-- App & Status -->
-    <string name="app_name">Nothing Tweaks</string>
+    <string name="app_name">NothingTweaks_Fork</string>
     <string name="status_active">मॉड्यूल सक्रिय</string>
     <string name="status_inactive">मॉड्यूल निष्क्रिय</string>
     <string name="status_active_desc">हुक सफलतापूर्वक लोड हो गए हैं।</string>
@@ -239,10 +239,10 @@
     <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
     <string name="about_issue_title">समस्या की रिपोर्ट करें</string>
     <string name="about_issue_summary">GitHub पर बग रिपोर्ट सबमिट करें</string>
-    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_issue_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
     <string name="about_feature_title">सुविधा का अनुरोध करें</string>
     <string name="about_feature_summary">नए विचार या फीचर का सुझाव दें</string>
-    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_feature_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Nothing OS के लिए ❤ से बनाया गया</string>
     <string name="cat_material_theme">Material रंग</string>
     <string name="pref_material_enabled">कस्टम सिस्टम पैलेट</string>
@@ -305,4 +305,25 @@
     <string name="charging_schedule_notification_text">सीमा: %1$d%%, %2$s तक</string>
     <string name="charging_schedule_notification_details">सामान्य चार्जिंग चालू करने के लिए यह समय सीमा एक बार बंद करें। Nothing OS की चार्जिंग सीमा लागू रहेगी।</string>
     <string name="charging_schedule_notification_skip">इस बार बंद करें</string>
+
+    <!-- Application appearance and credits -->
+    <string name="app_settings_title">ऐप की सेटिंग</string>
+    <string name="app_appearance_title">दिखावट</string>
+    <string name="app_monet_title">सिस्टम के रंग इस्तेमाल करें (Monet)</string>
+    <string name="app_monet_summary">सिस्टम की Material रंग योजना अपनाएं।</string>
+    <string name="app_accent_title">एक्सेंट रंग</string>
+    <string name="app_accent_help">Material 3 इस आधार रंग से मेल खाते हल्के और गहरे रंग बनाता है।</string>
+    <string name="app_accent_error">छह अंकों वाला HEX रंग दर्ज करें: #RRGGBB।</string>
+    <string name="app_amoled_title">AMOLED पृष्ठभूमि</string>
+    <string name="app_amoled_summary">पूरी तरह काली पृष्ठभूमि के साथ डार्क थीम इस्तेमाल करें।</string>
+    <string name="app_version_title">संस्करण</string>
+    <string name="app_fork_credit">rywby द्वारा फ़ोर्क</string>
+    <string name="app_original_project">मूल प्रोजेक्ट</string>
+    <string name="app_description">Nothing OS के लिए रूट बदलाव।</string>
+    <string name="color_system_default">सिस्टम का रंग</string>
+    <string name="color_preview">पूर्वावलोकन</string>
+    <string name="color_hex_error">#AARRGGBB या #RRGGBB दर्ज करें।</string>
+    <string name="navigate_up">वापस</string>
+    <string name="search_settings">सेटिंग खोजें</string>
+    <string name="search_settings_hint">सेटिंग का नाम या विवरण दर्ज करें</string>
 </resources>

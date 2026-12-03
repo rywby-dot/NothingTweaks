@@ -1,6 +1,6 @@
 <resources>
     <!-- App & Status -->
-    <string name="app_name">Nothing Tweaks</string>
+    <string name="app_name">NothingTweaks_Fork</string>
     <string name="status_active">模块已激活</string>
     <string name="status_inactive">模块未激活</string>
     <string name="status_active_desc">Hooks 已成功加载。</string>
@@ -239,10 +239,10 @@
     <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
     <string name="about_issue_title">反馈问题</string>
     <string name="about_issue_summary">在 GitHub 上提交错误报告</string>
-    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_issue_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
     <string name="about_feature_title">请求功能</string>
     <string name="about_feature_summary">提出新想法或功能需求</string>
-    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_feature_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">为 Nothing OS 倾心❤打造</string>
     <string name="cat_material_theme">Material 配色</string>
     <string name="pref_material_enabled">自定义系统调色板</string>
@@ -305,4 +305,25 @@
     <string name="charging_schedule_notification_text">上限：%1$d%%，至 %2$s</string>
     <string name="charging_schedule_notification_details">仅本次停用此时间范围以恢复正常充电。Nothing OS 的充电上限仍然有效。</string>
     <string name="charging_schedule_notification_skip">本次关闭</string>
+
+    <!-- Application appearance and credits -->
+    <string name="app_settings_title">应用设置</string>
+    <string name="app_appearance_title">外观</string>
+    <string name="app_monet_title">使用系统配色（Monet）</string>
+    <string name="app_monet_summary">跟随系统 Material 调色板。</string>
+    <string name="app_accent_title">强调色</string>
+    <string name="app_accent_help">Material 3 根据此基础色生成协调的浅色和深色配色。</string>
+    <string name="app_accent_error">请输入六位 HEX 颜色：#RRGGBB。</string>
+    <string name="app_amoled_title">AMOLED 背景</string>
+    <string name="app_amoled_summary">使用纯黑背景的深色主题。</string>
+    <string name="app_version_title">版本</string>
+    <string name="app_fork_credit">由 rywby 分支开发</string>
+    <string name="app_original_project">原始项目</string>
+    <string name="app_description">Nothing OS 的 root 自定义设置。</string>
+    <string name="color_system_default">系统颜色</string>
+    <string name="color_preview">预览</string>
+    <string name="color_hex_error">请输入 #AARRGGBB 或 #RRGGBB。</string>
+    <string name="navigate_up">返回</string>
+    <string name="search_settings">搜索设置</string>
+    <string name="search_settings_hint">输入设置名称或描述</string>
 </resources>

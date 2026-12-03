@@ -1,6 +1,6 @@
 <resources>
     <!-- App & Status -->
-    <string name="app_name">Nothing Tweaks</string>
+    <string name="app_name">NothingTweaks_Fork</string>
     <string name="status_active">Modul aktiv</string>
     <string name="status_inactive">Modul nicht aktiv</string>
     <string name="status_active_desc">Hooks wurden erfolgreich geladen.</string>
@@ -239,10 +239,10 @@
     <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
     <string name="about_issue_title">Problem melden</string>
     <string name="about_issue_summary">Fehlerbericht auf GitHub einreichen</string>
-    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_issue_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
     <string name="about_feature_title">Funktion vorschlagen</string>
     <string name="about_feature_summary">Neue Ideen oder Funktionswünsche vorschlagen</string>
-    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_feature_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Mit ❤ für Nothing OS gemacht</string>
     <string name="cat_material_theme">Material-Farben</string>
     <string name="pref_material_enabled">Eigene Systempalette</string>
@@ -305,4 +305,25 @@
     <string name="charging_schedule_notification_text">Limit: %1$d%% bis %2$s</string>
     <string name="charging_schedule_notification_details">Deaktiviere diesen Zeitraum einmalig, um normal weiterzuladen. Das Ladelimit von Nothing OS gilt weiterhin.</string>
     <string name="charging_schedule_notification_skip">Diesmal ausschalten</string>
+
+    <!-- Application appearance and credits -->
+    <string name="app_settings_title">App-Einstellungen</string>
+    <string name="app_appearance_title">Darstellung</string>
+    <string name="app_monet_title">Systemfarben verwenden (Monet)</string>
+    <string name="app_monet_summary">Die Material-Farbpalette des Systems verwenden.</string>
+    <string name="app_accent_title">Akzentfarbe</string>
+    <string name="app_accent_help">Material 3 erzeugt aus dieser Grundfarbe passende helle und dunkle Farben.</string>
+    <string name="app_accent_error">Gib eine sechsstellige HEX-Farbe ein: #RRGGBB.</string>
+    <string name="app_amoled_title">AMOLED-Hintergrund</string>
+    <string name="app_amoled_summary">Dunkles Design mit vollständig schwarzem Hintergrund.</string>
+    <string name="app_version_title">Version</string>
+    <string name="app_fork_credit">Fork von rywby</string>
+    <string name="app_original_project">Originalprojekt</string>
+    <string name="app_description">Root-Anpassungen für Nothing OS.</string>
+    <string name="color_system_default">Systemfarbe</string>
+    <string name="color_preview">Vorschau</string>
+    <string name="color_hex_error">Gib #AARRGGBB oder #RRGGBB ein.</string>
+    <string name="navigate_up">Zurück</string>
+    <string name="search_settings">Einstellungen suchen</string>
+    <string name="search_settings_hint">Name oder Beschreibung einer Einstellung eingeben</string>
 </resources>

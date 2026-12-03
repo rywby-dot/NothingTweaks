@@ -9,17 +9,14 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.text.InputType
-import android.widget.ArrayAdapter
 import android.widget.TextView
 import android.view.ViewGroup
-import android.widget.SeekBar
-import androidx.core.content.ContextCompat
+import com.google.android.material.slider.Slider
 import androidx.core.content.edit
 import androidx.core.widget.addTextChangedListener
 import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -39,7 +36,25 @@ import com.souleven.nothingos.hooks.RemotePreferenceProvider
 import com.souleven.nothingos.hooks.StatusBarIconHooks
 import com.souleven.nothingos.hooks.VolumeStepsHooks
 
-class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener {
+class SettingsFragment : MaterialPreferenceFragment(), SharedPreferences.OnSharedPreferenceChangeListener {
+
+    companion object {
+        const val ARG_CATEGORY = "settings_category"
+        const val ARG_TITLE = "settings_category_title"
+        private val MERGED_CATEGORIES = mapOf(
+            "cat_home_colors" to "cat_material_theme",
+            "cat_clock" to "cat_statusbar",
+            "cat_network_traffic" to "cat_statusbar",
+            "category_system" to "cat_features"
+        )
+    }
+
+    override val screenTitle: CharSequence?
+        get() {
+            val screen = preferenceScreen
+            return if (screen != null && screen.preferenceCount > 0) screen.getPreference(0).title
+                else arguments?.getString(ARG_TITLE)
+        }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         RemotePreferenceProvider.getDeviceProtectedPrefs(requireContext())
@@ -48,6 +63,14 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         preferenceManager.sharedPreferencesMode = Context.MODE_PRIVATE
 
         setPreferencesFromResource(R.xml.preferences, rootKey)
+        arguments?.getString(ARG_CATEGORY)?.let { savedCategory ->
+            val category = MERGED_CATEGORIES[savedCategory] ?: savedCategory
+            for (index in preferenceScreen.preferenceCount - 1 downTo 0) {
+                if (preferenceScreen.getPreference(index).key != category) {
+                    preferenceScreen.removePreference(preferenceScreen.getPreference(index))
+                }
+            }
+        }
 
         wireFingerprintDependencies()
         wireNetworkTrafficDependencies()
@@ -135,12 +158,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        listView.isNestedScrollingEnabled = false
-        listView.clipToPadding = false
-    }
-
     private fun wireFingerprintDependencies() {
         val master = findPreference<SwitchPreferenceCompat>("fp_color_enabled") ?: return
         val random = findPreference<SwitchPreferenceCompat>("fp_random") ?: return
@@ -198,6 +215,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         for ((key, otherKey) in listOf(BatteryChargeSchedule.KEY_START to BatteryChargeSchedule.KEY_END,
                 BatteryChargeSchedule.KEY_END to BatteryChargeSchedule.KEY_START)) {
             findPreference<TimePreference>(key)?.apply {
+                bindPicker(childFragmentManager)
                 refreshSummary()
                 setOnPreferenceChangeListener { _, value ->
                     val other = findPreference<TimePreference>(otherKey)?.minutes
@@ -317,7 +335,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         val dialog = MaterialAlertDialogBuilder(ctx)
             .setTitle(R.string.dialog_select_app)
-            .setBackground(ContextCompat.getDrawable(ctx, R.drawable.dialog_background))
+
             .setView(dialogView)
             .setNegativeButton(android.R.string.cancel, null)
             .create()
@@ -466,7 +484,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         val dialog = MaterialAlertDialogBuilder(ctx)
             .setTitle(preference.dialogTitle ?: preference.title)
-            .setBackground(ContextCompat.getDrawable(ctx, R.drawable.dialog_background))
             .setView(dialogView)
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 val newValue = editText.text?.toString().orEmpty()
@@ -519,17 +536,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         val entryValues = preference.entryValues ?: return
         val currentIndex = preference.findIndexOfValue(preference.value)
 
-        val adapter = ArrayAdapter(
-            ctx,
-            R.layout.dialog_list_item_singlechoice,
-            android.R.id.text1,
-            entries
-        )
-
         MaterialAlertDialogBuilder(ctx)
             .setTitle(preference.dialogTitle ?: preference.title)
-            .setBackground(ContextCompat.getDrawable(ctx, R.drawable.dialog_background))
-            .setSingleChoiceItems(adapter, currentIndex) { dialog, which ->
+            .setSingleChoiceItems(entries, currentIndex) { dialog, which ->
                 if (which in entryValues.indices) {
                     val newValue = entryValues[which].toString()
                     if (preference.callChangeListener(newValue)) {
@@ -576,13 +585,13 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         val switchEnabled = dialogView.findViewById<com.google.android.material.materialswitch.MaterialSwitch>(R.id.switch_enabled)
         val slidersContainer = dialogView.findViewById<ViewGroup>(R.id.sliders_container)
 
-        val seekbarMedia = dialogView.findViewById<SeekBar>(R.id.seekbar_media)
+        val seekbarMedia = dialogView.findViewById<Slider>(R.id.seekbar_media)
         val textMediaValue = dialogView.findViewById<TextView>(R.id.text_media_value)
 
-        val seekbarRing = dialogView.findViewById<SeekBar>(R.id.seekbar_ring)
+        val seekbarRing = dialogView.findViewById<Slider>(R.id.seekbar_ring)
         val textRingValue = dialogView.findViewById<TextView>(R.id.text_ring_value)
 
-        val seekbarAlarm = dialogView.findViewById<SeekBar>(R.id.seekbar_alarm)
+        val seekbarAlarm = dialogView.findViewById<Slider>(R.id.seekbar_alarm)
         val textAlarmValue = dialogView.findViewById<TextView>(R.id.text_alarm_value)
 
         val initialEnabled = prefs.getBoolean(VolumeStepsHooks.KEY_ENABLED, false)
@@ -607,9 +616,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             seekbarAlarm.isEnabled = enabled
         }
 
-        seekbarMedia.progress = initialMedia
-        seekbarRing.progress = initialRing
-        seekbarAlarm.progress = initialAlarm
+        seekbarMedia.value = initialMedia.toFloat().coerceIn(seekbarMedia.valueFrom, seekbarMedia.valueTo)
+        seekbarRing.value = initialRing.toFloat().coerceIn(seekbarRing.valueFrom, seekbarRing.valueTo)
+        seekbarAlarm.value = initialAlarm.toFloat().coerceIn(seekbarAlarm.valueFrom, seekbarAlarm.valueTo)
 
         updateValueText(textMediaValue, initialMedia, VolumeStepsHooks.DEFAULT_MEDIA_STEPS)
         updateValueText(textRingValue, initialRing, VolumeStepsHooks.DEFAULT_RING_STEPS)
@@ -620,40 +629,26 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             setContainerState(isChecked)
         }
 
-        seekbarMedia.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                updateValueText(textMediaValue, progress, VolumeStepsHooks.DEFAULT_MEDIA_STEPS)
-            }
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-        })
-
-        seekbarRing.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                updateValueText(textRingValue, progress, VolumeStepsHooks.DEFAULT_RING_STEPS)
-            }
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-        })
-
-        seekbarAlarm.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                updateValueText(textAlarmValue, progress, VolumeStepsHooks.DEFAULT_ALARM_STEPS)
-            }
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-        })
+        seekbarMedia.addOnChangeListener { _, value, _ ->
+            updateValueText(textMediaValue, value.toInt(), VolumeStepsHooks.DEFAULT_MEDIA_STEPS)
+        }
+        seekbarRing.addOnChangeListener { _, value, _ ->
+            updateValueText(textRingValue, value.toInt(), VolumeStepsHooks.DEFAULT_RING_STEPS)
+        }
+        seekbarAlarm.addOnChangeListener { _, value, _ ->
+            updateValueText(textAlarmValue, value.toInt(), VolumeStepsHooks.DEFAULT_ALARM_STEPS)
+        }
 
         val dialog = MaterialAlertDialogBuilder(ctx)
             .setTitle(R.string.pref_volume_steps)
-            .setBackground(ContextCompat.getDrawable(ctx, R.drawable.dialog_background))
+
             .setView(dialogView)
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 prefs.edit()
                     .putBoolean(VolumeStepsHooks.KEY_ENABLED, switchEnabled.isChecked)
-                    .putInt(VolumeStepsHooks.KEY_MEDIA, seekbarMedia.progress)
-                    .putInt(VolumeStepsHooks.KEY_RING, seekbarRing.progress)
-                    .putInt(VolumeStepsHooks.KEY_ALARM, seekbarAlarm.progress)
+                    .putInt(VolumeStepsHooks.KEY_MEDIA, seekbarMedia.value.toInt())
+                    .putInt(VolumeStepsHooks.KEY_RING, seekbarRing.value.toInt())
+                    .putInt(VolumeStepsHooks.KEY_ALARM, seekbarAlarm.value.toInt())
                     .apply()
                 updateVolumeStepsSummary()
             }
@@ -665,9 +660,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         dialog.getButton(android.content.DialogInterface.BUTTON_NEUTRAL)?.setOnClickListener {
             switchEnabled.isChecked = false
-            seekbarMedia.progress = VolumeStepsHooks.DEFAULT_MEDIA_STEPS
-            seekbarRing.progress = VolumeStepsHooks.DEFAULT_RING_STEPS
-            seekbarAlarm.progress = VolumeStepsHooks.DEFAULT_ALARM_STEPS
+            seekbarMedia.value = VolumeStepsHooks.DEFAULT_MEDIA_STEPS.toFloat()
+            seekbarRing.value = VolumeStepsHooks.DEFAULT_RING_STEPS.toFloat()
+            seekbarAlarm.value = VolumeStepsHooks.DEFAULT_ALARM_STEPS.toFloat()
             updateValueText(textMediaValue, VolumeStepsHooks.DEFAULT_MEDIA_STEPS, VolumeStepsHooks.DEFAULT_MEDIA_STEPS)
             updateValueText(textRingValue, VolumeStepsHooks.DEFAULT_RING_STEPS, VolumeStepsHooks.DEFAULT_RING_STEPS)
             updateValueText(textAlarmValue, VolumeStepsHooks.DEFAULT_ALARM_STEPS, VolumeStepsHooks.DEFAULT_ALARM_STEPS)
@@ -741,7 +736,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         val dialog = MaterialAlertDialogBuilder(ctx)
             .setTitle(R.string.pref_hide_statusbar_icons)
-            .setBackground(ContextCompat.getDrawable(ctx, R.drawable.dialog_background))
+
             .setView(dialogView)
             .setPositiveButton(android.R.string.ok, null)
             .setNeutralButton(R.string.reset_txt, null)

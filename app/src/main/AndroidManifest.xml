@@ -14,6 +14,7 @@
 
     <application
         android:allowBackup="true"
+        android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -38,6 +39,9 @@
             android:authorities="com.souleven.nothingos.provider"
             android:directBootAware="true"
             android:exported="true" />
+
+        <activity android:name=".ui.CategoryActivity" android:exported="false" />
+        <activity android:name=".ui.SettingsSearchActivity" android:exported="false" />
 
         <activity
             android:name=".ui.MainActivity"

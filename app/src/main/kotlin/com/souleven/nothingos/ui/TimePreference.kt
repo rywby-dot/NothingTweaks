@@ -4,16 +4,16 @@ import android.content.Context
 import android.content.res.TypedArray
 import android.text.format.DateFormat
 import android.util.AttributeSet
-import android.widget.TimePicker
-import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.souleven.nothingos.R
+import com.google.android.material.timepicker.MaterialTimePicker
+import com.google.android.material.timepicker.TimeFormat
 import java.util.Calendar
 
 class TimePreference @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : Preference(context, attrs) {
     private var defaultMinutes = 0
-
+    private var manager: FragmentManager? = null
+    private val pickerTag: String get() = "time_picker_$key"
     val minutes: Int get() = getPersistedInt(defaultMinutes)
 
     override fun onGetDefaultValue(a: TypedArray, index: Int): Any = a.getInt(index, 0)
@@ -32,24 +32,29 @@ class TimePreference @JvmOverloads constructor(context: Context, attrs: Attribut
         summary = DateFormat.getTimeFormat(context).format(calendar.time)
     }
 
-    override fun onClick() {
-        val builder = MaterialAlertDialogBuilder(context)
-        val picker = TimePicker(builder.context).apply {
-            setIs24HourView(DateFormat.is24HourFormat(context))
-            hour = minutes / 60
-            minute = minutes % 60
-        }
-        builder.setTitle(title)
-            .setBackground(ContextCompat.getDrawable(context, R.drawable.dialog_background))
-            .setView(picker)
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                val selected = picker.hour * 60 + picker.minute
-                if (callChangeListener(selected)) {
-                    persistInt(selected)
-                    refreshSummary()
-                }
+    fun bindPicker(manager: FragmentManager) {
+        this.manager = manager
+        (manager.findFragmentByTag(pickerTag) as? MaterialTimePicker)?.let { attach(it) }
+    }
+
+    private fun attach(picker: MaterialTimePicker) {
+        picker.clearOnPositiveButtonClickListeners()
+        picker.addOnPositiveButtonClickListener {
+            val selected = picker.hour * 60 + picker.minute
+            if (callChangeListener(selected)) {
+                persistInt(selected)
+                refreshSummary()
             }
-            .setNegativeButton(android.R.string.cancel, null)
-            .create().show()
+        }
+    }
+
+    override fun onClick() {
+        val manager = manager ?: return
+        if (manager.isStateSaved || manager.findFragmentByTag(pickerTag) != null) return
+        val picker = MaterialTimePicker.Builder()
+            .setTimeFormat(if (DateFormat.is24HourFormat(context)) TimeFormat.CLOCK_24H else TimeFormat.CLOCK_12H)
+            .setHour(minutes / 60).setMinute(minutes % 60).setTitleText(title).build()
+        attach(picker)
+        picker.show(manager, pickerTag)
     }
 }

@@ -1,7 +1,9 @@
 package com.souleven.nothingos.hooks
 
 import android.content.Context
-import android.transition.TransitionManager
+import androidx.transition.TransitionManager
+import androidx.transition.AutoTransition
+import com.google.android.material.motion.MotionUtils
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
@@ -37,11 +39,19 @@ class ExpandableInfoNotePreference @JvmOverloads constructor(
         card.setOnClickListener {
             isExpanded = !isExpanded
             val parent = holder.itemView.parent as? ViewGroup
+            val duration = MotionUtils.resolveThemeDuration(context,
+                com.google.android.material.R.attr.motionDurationMedium2, 300).toLong()
+            val curve = MotionUtils.resolveThemeInterpolator(context,
+                com.google.android.material.R.attr.motionEasingEmphasizedInterpolator,
+                android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f))
             if (parent != null) {
-                TransitionManager.beginDelayedTransition(parent)
+                TransitionManager.beginDelayedTransition(parent, AutoTransition().apply {
+                    this.duration = duration
+                    interpolator = curve
+                })
             }
             summaryView?.visibility = if (isExpanded) View.VISIBLE else View.GONE
-            arrow?.animate()?.rotation(if (isExpanded) 180f else 0f)?.setDuration(200)?.start()
+            arrow?.animate()?.rotation(if (isExpanded) 180f else 0f)?.setDuration(duration)?.setInterpolator(curve)?.start()
         }
     }
 }

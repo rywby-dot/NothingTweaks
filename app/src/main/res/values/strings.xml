@@ -1,6 +1,6 @@
 <resources>
     <!-- App & Status -->
-    <string name="app_name">Nothing Tweaks</string>
+    <string name="app_name">NothingTweaks_Fork</string>
     <string name="status_active">Module active</string>
     <string name="status_inactive">Module not active</string>
     <string name="status_active_desc">Hooks are loaded successfully.</string>
@@ -243,10 +243,10 @@
     <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
     <string name="about_issue_title">Report an Issue</string>
     <string name="about_issue_summary">Submit a bug report on GitHub</string>
-    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_issue_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
     <string name="about_feature_title">Request a Feature</string>
     <string name="about_feature_summary">Suggest new ideas or feature requests</string>
-    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_feature_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Made with ❤ for Nothing OS</string>
     <string name="pref_statusbar_white_opacity">White status bar opacity</string>
     <string name="pref_statusbar_white_opacity_summary">100% is fully opaque. Applies to the entire status bar while icons are light; dark icons keep their system appearance.</string>
@@ -311,4 +311,26 @@
     <string name="charging_schedule_notification_text">Limit: %1$d%% until %2$s</string>
     <string name="charging_schedule_notification_details">Disable this time range once to resume normal charging. The Nothing OS charging limit still applies.</string>
     <string name="charging_schedule_notification_skip">Turn off this time</string>
+
+    <!-- Application appearance and credits -->
+    <string name="app_settings_title">App settings</string>
+    <string name="app_appearance_title">Appearance</string>
+    <string name="app_monet_title">Use system colors (Monet)</string>
+    <string name="app_monet_summary">Follow the system Material palette.</string>
+    <string name="app_accent_title">Accent color</string>
+    <string name="app_accent_help">Material 3 generates matching light and dark colors from this base color.</string>
+    <string name="app_accent_error">Enter a six-digit HEX color: #RRGGBB.</string>
+    <string name="app_amoled_title">AMOLED background</string>
+    <string name="app_amoled_summary">Use the dark theme with a pure black background.</string>
+    <string name="app_version_title">Version</string>
+    <string name="app_fork_credit">Forked by rywby</string>
+    <string name="app_original_project">Original project</string>
+    <string name="app_description">Root tweaks for Nothing OS.</string>
+    <string name="color_system_default">System color</string>
+    <string name="color_preview">Preview</string>
+    <string name="color_hex_error">Enter #AARRGGBB or #RRGGBB.</string>
+    <string name="app_fork_profile" translatable="false">github.com/rywby-dot</string>
+    <string name="navigate_up">Back</string>
+    <string name="search_settings">Search settings</string>
+    <string name="search_settings_hint">Enter a setting name or description</string>
 </resources>

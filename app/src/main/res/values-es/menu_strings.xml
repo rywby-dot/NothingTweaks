@@ -1,0 +1,4 @@
+<resources>
+    <string name="menu_interface">Interfaz</string>
+    <string name="menu_device">Dispositivo</string>
+</resources>

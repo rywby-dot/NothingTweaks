@@ -1,6 +1,6 @@
 <resources>
     <!-- App & Status -->
-    <string name="app_name">Nothing Tweaks</string>
+    <string name="app_name">NothingTweaks_Fork</string>
     <string name="status_active">Модуль активен</string>
     <string name="status_inactive">Модуль не активен</string>
     <string name="status_active_desc">Хуки успешно загружены.</string>
@@ -243,10 +243,10 @@
     <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
     <string name="about_issue_title">Сообщить об ошибке</string>
     <string name="about_issue_summary">Отправить отчет об ошибке на GitHub</string>
-    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_issue_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
     <string name="about_feature_title">Предложить функцию</string>
     <string name="about_feature_summary">Предложить новые идеи или функции</string>
-    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_feature_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Сделано с ❤ для Nothing OS</string>
     <string name="pref_statusbar_white_opacity">Непрозрачность белого статус-бара</string>
     <string name="pref_statusbar_white_opacity_summary">100% — полностью непрозрачно. Применяется ко всему статус-бару со светлыми значками; тёмные значки сохраняют системный вид.</string>
@@ -311,4 +311,25 @@
     <string name="charging_schedule_notification_text">Лимит: %1$d%% до %2$s</string>
     <string name="charging_schedule_notification_details">Отключите текущий диапазон один раз, чтобы возобновить обычную зарядку. Системный лимит Nothing OS продолжает действовать.</string>
     <string name="charging_schedule_notification_skip">Выключить в этот раз</string>
+
+    <!-- Application appearance and credits -->
+    <string name="app_settings_title">Настройки приложения</string>
+    <string name="app_appearance_title">Оформление</string>
+    <string name="app_monet_title">Системные цвета (Monet)</string>
+    <string name="app_monet_summary">Использовать системную палитру Material.</string>
+    <string name="app_accent_title">Акцентный цвет</string>
+    <string name="app_accent_help">Material 3 создаёт согласованные светлые и тёмные цвета на основе выбранного цвета.</string>
+    <string name="app_accent_error">Введите HEX-цвет из шести цифр: #RRGGBB.</string>
+    <string name="app_amoled_title">AMOLED-фон</string>
+    <string name="app_amoled_summary">Тёмная тема с полностью чёрным фоном.</string>
+    <string name="app_version_title">Версия</string>
+    <string name="app_fork_credit">Форк от rywby</string>
+    <string name="app_original_project">Оригинальный проект</string>
+    <string name="app_description">Root-настройки для Nothing OS.</string>
+    <string name="color_system_default">Системный цвет</string>
+    <string name="color_preview">Предпросмотр</string>
+    <string name="color_hex_error">Введите #AARRGGBB или #RRGGBB.</string>
+    <string name="navigate_up">Назад</string>
+    <string name="search_settings">Поиск настроек</string>
+    <string name="search_settings_hint">Введите название или описание настройки</string>
 </resources>

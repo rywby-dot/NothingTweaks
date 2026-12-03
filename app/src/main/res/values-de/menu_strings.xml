@@ -1,0 +1,4 @@
+<resources>
+    <string name="menu_interface">Oberfläche</string>
+    <string name="menu_device">Gerät</string>
+</resources>

@@ -1,6 +1,6 @@
 <resources>
     <!-- App & Status -->
-    <string name="app_name">Nothing Tweaks</string>
+    <string name="app_name">NothingTweaks_Fork</string>
     <string name="status_active">モジュール有効</string>
     <string name="status_inactive">モジュール無効</string>
     <string name="status_active_desc">フックが正常に読み込まれました。</string>
@@ -239,10 +239,10 @@
     <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
     <string name="about_issue_title">問題を報告</string>
     <string name="about_issue_summary">GitHubでバグ報告を送信</string>
-    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_issue_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
     <string name="about_feature_title">機能をリクエスト</string>
     <string name="about_feature_summary">新しいアイデアや機能の要望を提案</string>
-    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_feature_url" formatted="false">https://github.com/rywby-dot/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
     <string name="about_tagline">Nothing OSのために❤を込めて作成</string>
     <string name="cat_material_theme">Material カラー</string>
     <string name="pref_material_enabled">カスタムシステムパレット</string>
@@ -305,4 +305,25 @@
     <string name="charging_schedule_notification_text">上限：%1$d%%（%2$sまで）</string>
     <string name="charging_schedule_notification_details">この時間帯を今回のみ無効にすると、通常の充電を再開します。Nothing OSの充電上限は引き続き適用されます。</string>
     <string name="charging_schedule_notification_skip">今回のみ無効にする</string>
+
+    <!-- Application appearance and credits -->
+    <string name="app_settings_title">アプリ設定</string>
+    <string name="app_appearance_title">外観</string>
+    <string name="app_monet_title">システムカラーを使用（Monet）</string>
+    <string name="app_monet_summary">システムのMaterialパレットに従います。</string>
+    <string name="app_accent_title">アクセントカラー</string>
+    <string name="app_accent_help">Material 3はこの基本色から調和するライトとダークの色を生成します。</string>
+    <string name="app_accent_error">6桁のHEXカラーを入力してください：#RRGGBB。</string>
+    <string name="app_amoled_title">AMOLED背景</string>
+    <string name="app_amoled_summary">完全な黒い背景のダークテーマを使用します。</string>
+    <string name="app_version_title">バージョン</string>
+    <string name="app_fork_credit">rywbyによるフォーク</string>
+    <string name="app_original_project">オリジナルプロジェクト</string>
+    <string name="app_description">Nothing OS用のrootカスタマイズ。</string>
+    <string name="color_system_default">システムカラー</string>
+    <string name="color_preview">プレビュー</string>
+    <string name="color_hex_error">#AARRGGBBまたは#RRGGBBを入力してください。</string>
+    <string name="navigate_up">戻る</string>
+    <string name="search_settings">設定を検索</string>
+    <string name="search_settings_hint">設定名や説明を入力してください</string>
 </resources>
