@@ -7,9 +7,9 @@
     <string name="status_inactive_desc">Aktiviere Nothing Tweaks in LSPosed, wähle die Ziel-Apps aus und starte dann neu.</string>
 
     <!-- Settings Integration -->
-    <string name="cat_settings_integration">Einstellungen-Integration</string>
-    <string name="pref_integrate_settings_title">In Einstellungen anzeigen</string>
-    <string name="pref_integrate_settings_summary">Nothing Tweaks oben in den Systemeinstellungen anzeigen. Sie können das App-Symbol bei Bedarf selbst im Launcher ausblenden.</string>
+
+
+
 
     <!-- System -->
     <string name="category_system">System</string>
@@ -283,6 +283,26 @@
     <string name="app_version_line">Nothing Tweaks v%1$s</string>
     <string name="toast_root_required">Root-Berechtigung nicht erteilt</string>
     <string name="toast_browser_unavailable">Browser kann nicht geöffnet werden</string>
-    <string name="toast_settings_scope">In die Einstellungen integriert. (Stelle sicher, dass \'Einstellungen\' im LSPosed-Geltungsbereich aktiviert ist)</string>
+
     <string name="toast_reboot_required">Bitte starte dein Telefon neu, um diese Funktion zu aktivieren.</string>
+
+    <!-- Scheduled charging -->
+    <string name="pref_battery_cap_schedule_title">Zeitbereich hinzufügen</string>
+    <string name="pref_battery_cap_schedule_summary">Das Ladelimit gilt nur in diesem täglichen Zeitraum. Außerhalb steuert Nothing OS das Laden. Deaktiviere dafür das intelligente Laden des Systems.</string>
+    <string name="pref_battery_cap_start_title">Startzeit</string>
+    <string name="pref_battery_cap_end_title">Endzeit</string>
+    <string name="pref_battery_cap_alarm_title">Limit vor dem Wecker aufheben</string>
+    <string name="pref_battery_cap_alarm_summary">Vor dem nächsten Wecker normal weiterladen. Das Limit bleibt bis zum Ende des Zeitraums aus; das Ladelimit von Nothing OS gilt weiterhin.</string>
+    <string name="pref_battery_cap_alarm_minutes_title">Minuten vor dem Wecker</string>
+    <string name="pref_battery_cap_minutes_error">Gib eine ganze Zahl von 1 bis 1440 ein.</string>
+    <string name="pref_battery_cap_minutes_summary">%1$d Minuten vor dem Wecker</string>
+    <string name="pref_battery_cap_time_error">Start- und Endzeit müssen unterschiedlich sein.</string>
+
+    <!-- Scheduled charging notification -->
+    <string name="charging_schedule_notification_channel">Laden nach Zeitplan</string>
+    <string name="charging_schedule_notification_active">Ladezeitplan aktiv</string>
+    <string name="charging_schedule_notification_paused">Ladelimit erreicht</string>
+    <string name="charging_schedule_notification_text">Limit: %1$d%% bis %2$s</string>
+    <string name="charging_schedule_notification_details">Deaktiviere diesen Zeitraum einmalig, um normal weiterzuladen. Das Ladelimit von Nothing OS gilt weiterhin.</string>
+    <string name="charging_schedule_notification_skip">Diesmal ausschalten</string>
 </resources>

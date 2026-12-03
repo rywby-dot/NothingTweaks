@@ -16,9 +16,9 @@ class BatteryCapSeekBarPreference @JvmOverloads constructor(
 ) : SeekBarPreference(context, attrs) {
 
     init {
-        min = 50
-        max = 95
-        seekBarIncrement = 5
+        min = 1
+        max = 100
+        seekBarIncrement = 1
         showSeekBarValue = true
         updatesContinuously = false
     }
@@ -27,7 +27,7 @@ class BatteryCapSeekBarPreference @JvmOverloads constructor(
         super.onBindViewHolder(holder)
         val valueText = holder.findViewById(androidx.preference.R.id.seekbar_value) as? TextView ?: return
 
-        valueText.typeface = com.souleven.nothingos.ui.Fonts.mono(context)
+        valueText.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.NORMAL), android.graphics.Typeface.NORMAL)
         valueText.paint.isFakeBoldText = false
         valueText.gravity = Gravity.END or Gravity.CENTER_VERTICAL
         valueText.setPaddingRelative(valueText.paddingStart, valueText.paddingTop, 0, valueText.paddingBottom)

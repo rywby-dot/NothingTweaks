@@ -7,9 +7,9 @@
     <string name="status_inactive_desc">请在 LSPosed 中启用 Nothing Tweaks，勾选作用域应用，然后重启设备。</string>
 
     <!-- Settings Integration -->
-    <string name="cat_settings_integration">设置集成</string>
-    <string name="pref_integrate_settings_title">在系统设置中显示</string>
-    <string name="pref_integrate_settings_summary">在系统设置顶部显示 Nothing Tweaks。如果需要，您可以自行在启动器中隐藏应用图标。</string>
+
+
+
 
     <!-- System -->
     <string name="category_system">系统</string>
@@ -283,6 +283,26 @@
     <string name="app_version_line">Nothing Tweaks v%1$s</string>
     <string name="toast_root_required">未授予 Root 权限</string>
     <string name="toast_browser_unavailable">无法打开浏览器</string>
-    <string name="toast_settings_scope">已集成到设置中。（请确保在 LSPosed 作用域中勾选“设置”）</string>
+
     <string name="toast_reboot_required">请重启手机以启用此功能。</string>
+
+    <!-- Scheduled charging -->
+    <string name="pref_battery_cap_schedule_title">添加时间范围</string>
+    <string name="pref_battery_cap_schedule_summary">仅在每天此时间范围内应用充电上限。范围外由 Nothing OS 控制充电。使用此计划时请关闭系统智能充电。</string>
+    <string name="pref_battery_cap_start_title">开始时间</string>
+    <string name="pref_battery_cap_end_title">结束时间</string>
+    <string name="pref_battery_cap_alarm_title">闹钟前解除上限</string>
+    <string name="pref_battery_cap_alarm_summary">在下一个闹钟前恢复正常充电。上限将保持关闭，直到此时间范围结束；Nothing OS 的充电上限仍然有效。</string>
+    <string name="pref_battery_cap_alarm_minutes_title">闹钟前多少分钟</string>
+    <string name="pref_battery_cap_minutes_error">请输入 1 到 1440 之间的整数。</string>
+    <string name="pref_battery_cap_minutes_summary">闹钟前 %1$d 分钟</string>
+    <string name="pref_battery_cap_time_error">开始和结束时间必须不同。</string>
+
+    <!-- Scheduled charging notification -->
+    <string name="charging_schedule_notification_channel">定时充电</string>
+    <string name="charging_schedule_notification_active">充电计划已启用</string>
+    <string name="charging_schedule_notification_paused">已达到充电上限</string>
+    <string name="charging_schedule_notification_text">上限：%1$d%%，至 %2$s</string>
+    <string name="charging_schedule_notification_details">仅本次停用此时间范围以恢复正常充电。Nothing OS 的充电上限仍然有效。</string>
+    <string name="charging_schedule_notification_skip">本次关闭</string>
 </resources>

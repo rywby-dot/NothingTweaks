@@ -39,6 +39,8 @@ class Prefs(private val isSystemServer: Boolean = false) {
     @Volatile
     private var initialized = false
 
+    val isLoaded: Boolean get() = initialized
+
     @Volatile
     private var observerRegistered = false
 

@@ -157,9 +157,6 @@ class RemotePreferenceProvider : ContentProvider(), SharedPreferences.OnSharedPr
     override fun onCreate(): Boolean {
         val ctx = context ?: return false
         val sharedPrefs = getDeviceProtectedPrefs(ctx)
-        if (!sharedPrefs.contains("pref_integrate_settings")) {
-            sharedPrefs.edit().putBoolean("pref_integrate_settings", true).commit()
-        }
         sharedPrefs.registerOnSharedPreferenceChangeListener(this)
         prefs = sharedPrefs
         return true

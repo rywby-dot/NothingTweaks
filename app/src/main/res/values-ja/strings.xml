@@ -7,9 +7,9 @@
     <string name="status_inactive_desc">LSPosedでNothing Tweaksを有効にし、対象アプリを選択してから再起動してください。</string>
 
     <!-- Settings Integration -->
-    <string name="cat_settings_integration">設定との統合</string>
-    <string name="pref_integrate_settings_title">設定に表示</string>
-    <string name="pref_integrate_settings_summary">システム設定の先頭にNothing Tweaksを表示します。必要に応じてランチャーからアプリアイコンを非表示にできます。</string>
+
+
+
 
     <!-- System -->
     <string name="category_system">システム</string>
@@ -283,6 +283,26 @@
     <string name="app_version_line">Nothing Tweaks v%1$s</string>
     <string name="toast_root_required">ルート権限が許可されていません</string>
     <string name="toast_browser_unavailable">ブラウザを開けません</string>
-    <string name="toast_settings_scope">設定に統合されました。（LSPosedのスコープで「設定」がオンになっていることを確認してください）</string>
+
     <string name="toast_reboot_required">この機能を有効にするには、スマートフォンを再起動してください。</string>
+
+    <!-- Scheduled charging -->
+    <string name="pref_battery_cap_schedule_title">時間帯を追加</string>
+    <string name="pref_battery_cap_schedule_summary">この毎日の時間帯にのみ充電上限を適用します。時間外はNothing OSが充電を制御します。このスケジュールを使用する場合は標準のスマート充電をオフにしてください。</string>
+    <string name="pref_battery_cap_start_title">開始時刻</string>
+    <string name="pref_battery_cap_end_title">終了時刻</string>
+    <string name="pref_battery_cap_alarm_title">アラーム前に上限を解除</string>
+    <string name="pref_battery_cap_alarm_summary">次のアラーム前に通常の充電を再開します。時間帯の終了まで上限は解除されたままです。Nothing OSの充電上限は引き続き適用されます。</string>
+    <string name="pref_battery_cap_alarm_minutes_title">アラームの何分前</string>
+    <string name="pref_battery_cap_minutes_error">1から1440までの整数を入力してください。</string>
+    <string name="pref_battery_cap_minutes_summary">アラームの%1$d分前</string>
+    <string name="pref_battery_cap_time_error">開始時刻と終了時刻は異なる必要があります。</string>
+
+    <!-- Scheduled charging notification -->
+    <string name="charging_schedule_notification_channel">充電スケジュール</string>
+    <string name="charging_schedule_notification_active">充電スケジュールが有効です</string>
+    <string name="charging_schedule_notification_paused">充電上限に達しました</string>
+    <string name="charging_schedule_notification_text">上限：%1$d%%（%2$sまで）</string>
+    <string name="charging_schedule_notification_details">この時間帯を今回のみ無効にすると、通常の充電を再開します。Nothing OSの充電上限は引き続き適用されます。</string>
+    <string name="charging_schedule_notification_skip">今回のみ無効にする</string>
 </resources>

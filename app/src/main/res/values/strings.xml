@@ -7,9 +7,9 @@
     <string name="status_inactive_desc">Enable Nothing Tweaks in LSPosed, select the apps in scope, then reboot.</string>
 
     <!-- Settings Integration -->
-    <string name="cat_settings_integration">Settings Integration</string>
-    <string name="pref_integrate_settings_title">Show in Settings</string>
-    <string name="pref_integrate_settings_summary">Display Nothing Tweaks at the top of System Settings. You can hide the app icon from your launcher yourself if desired.</string>
+
+
+
 
     <!-- System -->
     <string name="category_system">System</string>
@@ -289,6 +289,26 @@
     <string name="app_version_line">Nothing Tweaks v%1$s</string>
     <string name="toast_root_required">Root permission not granted</string>
     <string name="toast_browser_unavailable">Unable to open browser</string>
-    <string name="toast_settings_scope">Integrated into Settings. (Make sure \'Settings\' is checked in LSPosed scope)</string>
+
     <string name="toast_reboot_required">Please reboot your phone to enable this feature.</string>
+
+    <!-- Scheduled charging -->
+    <string name="pref_battery_cap_schedule_title">Add a time range</string>
+    <string name="pref_battery_cap_schedule_summary">Apply the charging limit only during this daily range. Outside it, Nothing OS controls charging. Turn off stock Smart Charging when using this schedule.</string>
+    <string name="pref_battery_cap_start_title">Start time</string>
+    <string name="pref_battery_cap_end_title">End time</string>
+    <string name="pref_battery_cap_alarm_title">Release limit before alarm</string>
+    <string name="pref_battery_cap_alarm_summary">Resume normal charging before the next alarm. The limit stays off until this time range ends; the Nothing OS charging limit still applies.</string>
+    <string name="pref_battery_cap_alarm_minutes_title">Minutes before alarm</string>
+    <string name="pref_battery_cap_minutes_error">Enter a whole number from 1 to 1440.</string>
+    <string name="pref_battery_cap_minutes_summary">%1$d minutes before the alarm</string>
+    <string name="pref_battery_cap_time_error">Start and end times must be different.</string>
+
+    <!-- Scheduled charging notification -->
+    <string name="charging_schedule_notification_channel">Scheduled charging</string>
+    <string name="charging_schedule_notification_active">Charging schedule active</string>
+    <string name="charging_schedule_notification_paused">Charging limit reached</string>
+    <string name="charging_schedule_notification_text">Limit: %1$d%% until %2$s</string>
+    <string name="charging_schedule_notification_details">Disable this time range once to resume normal charging. The Nothing OS charging limit still applies.</string>
+    <string name="charging_schedule_notification_skip">Turn off this time</string>
 </resources>

@@ -7,9 +7,9 @@
     <string name="status_inactive_desc">Habilita Nothing Tweaks en LSPosed, selecciona las aplicaciones objetivo y luego reinicia.</string>
 
     <!-- Settings Integration -->
-    <string name="cat_settings_integration">Integración en Ajustes</string>
-    <string name="pref_integrate_settings_title">Mostrar en Ajustes</string>
-    <string name="pref_integrate_settings_summary">Muestra Nothing Tweaks en la parte superior de Ajustes del sistema. Puedes ocultar el icono de la app en tu lanzador si lo deseas.</string>
+
+
+
 
     <!-- System -->
     <string name="category_system">Sistema</string>
@@ -283,6 +283,26 @@
     <string name="app_version_line">Nothing Tweaks v%1$s</string>
     <string name="toast_root_required">Permiso de root no concedido</string>
     <string name="toast_browser_unavailable">No se puede abrir el navegador</string>
-    <string name="toast_settings_scope">Integrado en Ajustes. (Asegúrate de que \'Ajustes\' esté marcado en el ámbito de LSPosed)</string>
+
     <string name="toast_reboot_required">Reinicia tu teléfono para activar esta función.</string>
+
+    <!-- Scheduled charging -->
+    <string name="pref_battery_cap_schedule_title">Añadir un intervalo horario</string>
+    <string name="pref_battery_cap_schedule_summary">Aplicar el límite solo durante este intervalo diario. Fuera de él, Nothing OS controla la carga. Desactiva la carga inteligente del sistema al usar este horario.</string>
+    <string name="pref_battery_cap_start_title">Hora de inicio</string>
+    <string name="pref_battery_cap_end_title">Hora de fin</string>
+    <string name="pref_battery_cap_alarm_title">Quitar el límite antes de la alarma</string>
+    <string name="pref_battery_cap_alarm_summary">Reanudar la carga normal antes de la próxima alarma. El límite permanece desactivado hasta el fin del intervalo; se respeta el límite de Nothing OS.</string>
+    <string name="pref_battery_cap_alarm_minutes_title">Minutos antes de la alarma</string>
+    <string name="pref_battery_cap_minutes_error">Introduce un número entero del 1 al 1440.</string>
+    <string name="pref_battery_cap_minutes_summary">%1$d minutos antes de la alarma</string>
+    <string name="pref_battery_cap_time_error">Las horas de inicio y fin deben ser diferentes.</string>
+
+    <!-- Scheduled charging notification -->
+    <string name="charging_schedule_notification_channel">Carga programada</string>
+    <string name="charging_schedule_notification_active">Horario de carga activo</string>
+    <string name="charging_schedule_notification_paused">Límite de carga alcanzado</string>
+    <string name="charging_schedule_notification_text">Límite: %1$d%% hasta las %2$s</string>
+    <string name="charging_schedule_notification_details">Desactiva este intervalo una vez para reanudar la carga normal. El límite de Nothing OS sigue vigente.</string>
+    <string name="charging_schedule_notification_skip">Desactivar esta vez</string>
 </resources>

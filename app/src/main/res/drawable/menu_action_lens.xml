@@ -1,3 +1,0 @@
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#30FFFFFF">
-    <item android:drawable="@drawable/menu_lens" />
-</ripple>

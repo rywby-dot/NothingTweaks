@@ -7,9 +7,9 @@
     <string name="status_inactive_desc">LSPosed में Nothing Tweaks सक्षम करें, ऐप्स चुनें, और फिर रीबूट करें।</string>
 
     <!-- Settings Integration -->
-    <string name="cat_settings_integration">सेटिंग्स एकीकरण</string>
-    <string name="pref_integrate_settings_title">सेटिंग्स में दिखाएं</string>
-    <string name="pref_integrate_settings_summary">सिस्टम सेटिंग्स के शीर्ष पर Nothing Tweaks प्रदर्शित करें। यदि चाहें तो आप लॉन्चर से ऐप आइकन छिपा सकते हैं।</string>
+
+
+
 
     <!-- System -->
     <string name="category_system">सिस्टम</string>
@@ -283,6 +283,26 @@
     <string name="app_version_line">Nothing Tweaks v%1$s</string>
     <string name="toast_root_required">रूट अनुमति नहीं दी गई</string>
     <string name="toast_browser_unavailable">ब्राउज़र खोलने में असमर्थ</string>
-    <string name="toast_settings_scope">सेटिंग्स में एकीकृत। (सुनिश्चित करें कि LSPosed स्कोप में \'सेटिंग्स\' चयनित है)</string>
+
     <string name="toast_reboot_required">इस सुविधा को सक्षम करने के लिए कृपया अपना फ़ोन पुनः चालू करें।</string>
+
+    <!-- Scheduled charging -->
+    <string name="pref_battery_cap_schedule_title">समय सीमा जोड़ें</string>
+    <string name="pref_battery_cap_schedule_summary">चार्जिंग सीमा केवल इस दैनिक समय सीमा में लागू करें। इसके बाहर Nothing OS चार्जिंग नियंत्रित करता है। इस शेड्यूल के साथ सिस्टम की स्मार्ट चार्जिंग बंद करें।</string>
+    <string name="pref_battery_cap_start_title">शुरू होने का समय</string>
+    <string name="pref_battery_cap_end_title">समाप्ति का समय</string>
+    <string name="pref_battery_cap_alarm_title">अलार्म से पहले सीमा हटाएं</string>
+    <string name="pref_battery_cap_alarm_summary">अगले अलार्म से पहले सामान्य चार्जिंग चालू करें। समय सीमा समाप्त होने तक सीमा हटी रहेगी; Nothing OS की चार्जिंग सीमा लागू रहेगी।</string>
+    <string name="pref_battery_cap_alarm_minutes_title">अलार्म से कितने मिनट पहले</string>
+    <string name="pref_battery_cap_minutes_error">1 से 1440 तक पूर्णांक दर्ज करें।</string>
+    <string name="pref_battery_cap_minutes_summary">अलार्म से %1$d मिनट पहले</string>
+    <string name="pref_battery_cap_time_error">शुरू और समाप्ति का समय अलग होना चाहिए।</string>
+
+    <!-- Scheduled charging notification -->
+    <string name="charging_schedule_notification_channel">निर्धारित चार्जिंग</string>
+    <string name="charging_schedule_notification_active">चार्जिंग शेड्यूल सक्रिय है</string>
+    <string name="charging_schedule_notification_paused">चार्जिंग सीमा पूरी हुई</string>
+    <string name="charging_schedule_notification_text">सीमा: %1$d%%, %2$s तक</string>
+    <string name="charging_schedule_notification_details">सामान्य चार्जिंग चालू करने के लिए यह समय सीमा एक बार बंद करें। Nothing OS की चार्जिंग सीमा लागू रहेगी।</string>
+    <string name="charging_schedule_notification_skip">इस बार बंद करें</string>
 </resources>

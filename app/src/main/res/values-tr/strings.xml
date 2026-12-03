@@ -7,9 +7,9 @@
     <string name="status_inactive_desc">LSPosed\'de Nothing Tweaks\'i etkinleştirin, kapsamdaki uygulamaları seçin, ardından cihazı yeniden başlatın.</string>
 
     <!-- Settings Integration -->
-    <string name="cat_settings_integration">Ayarlar Entegrasyonu</string>
-    <string name="pref_integrate_settings_title">Ayarlarda Göster</string>
-    <string name="pref_integrate_settings_summary">Nothing Tweaks\'i Sistem Ayarları\'nın en üstünde gösterin. İsterseniz uygulama simgesini başlatıcınızdan gizleyebilirsiniz.</string>
+
+
+
 
     <!-- System -->
     <string name="category_system">Sistem</string>
@@ -283,6 +283,26 @@
     <string name="app_version_line">Nothing Tweaks v%1$s</string>
     <string name="toast_root_required">Root izni verilmedi</string>
     <string name="toast_browser_unavailable">Tarayıcı açılamıyor</string>
-    <string name="toast_settings_scope">Ayarlar\'a entegre edildi. (LSPosed kapsamında \'Ayarlar\'ın işaretli olduğundan emin olun)</string>
+
     <string name="toast_reboot_required">Bu özelliği etkinleştirmek için lütfen telefonunuzu yeniden başlatın.</string>
+
+    <!-- Scheduled charging -->
+    <string name="pref_battery_cap_schedule_title">Zaman aralığı ekle</string>
+    <string name="pref_battery_cap_schedule_summary">Şarj sınırını yalnızca bu günlük aralıkta uygula. Dışında şarjı Nothing OS yönetir. Bu programı kullanırken sistemin akıllı şarjını kapatın.</string>
+    <string name="pref_battery_cap_start_title">Başlangıç saati</string>
+    <string name="pref_battery_cap_end_title">Bitiş saati</string>
+    <string name="pref_battery_cap_alarm_title">Alarmdan önce sınırı kaldır</string>
+    <string name="pref_battery_cap_alarm_summary">Sonraki alarmdan önce normal şarjı sürdür. Aralık bitene kadar sınır kapalı kalır; Nothing OS şarj sınırı geçerli olmaya devam eder.</string>
+    <string name="pref_battery_cap_alarm_minutes_title">Alarmdan kaç dakika önce</string>
+    <string name="pref_battery_cap_minutes_error">1 ile 1440 arasında bir tam sayı girin.</string>
+    <string name="pref_battery_cap_minutes_summary">Alarmdan %1$d dakika önce</string>
+    <string name="pref_battery_cap_time_error">Başlangıç ve bitiş saatleri farklı olmalıdır.</string>
+
+    <!-- Scheduled charging notification -->
+    <string name="charging_schedule_notification_channel">Zamanlanmış şarj</string>
+    <string name="charging_schedule_notification_active">Şarj programı etkin</string>
+    <string name="charging_schedule_notification_paused">Şarj sınırına ulaşıldı</string>
+    <string name="charging_schedule_notification_text">Sınır: %1$d%%, %2$s saatine kadar</string>
+    <string name="charging_schedule_notification_details">Normal şarja devam etmek için bu aralığı bir kez kapatın. Nothing OS şarj sınırı geçerli olmaya devam eder.</string>
+    <string name="charging_schedule_notification_skip">Bu kez kapat</string>
 </resources>

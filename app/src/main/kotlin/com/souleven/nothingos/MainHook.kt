@@ -38,7 +38,6 @@ import com.souleven.nothingos.hooks.StatusBarOpacityHooks
 import com.souleven.nothingos.hooks.ScreenshotHooks
 import com.souleven.nothingos.hooks.ScreenOffFingerprintHooks
 import com.souleven.nothingos.hooks.ScreenOffGestureHooks
-import com.souleven.nothingos.hooks.SettingsHooks
 import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XC_MethodReplacement
@@ -136,7 +135,6 @@ class MainHook : IXposedHookLoadPackage {
         if (lpparam.packageName == PKG_SETTINGS) {
             XposedBridge.log("$TAG [MainHook] Hooking com.android.settings (process: ${lpparam.processName})")
             hooks.add("ReverseChargingHooks" to ReverseChargingHooks())
-            hooks.add("SettingsHooks" to SettingsHooks())
         }
         if (lpparam.packageName == "com.google.android.inputmethod.latin") {
             hooks.add("ImeNavBarHooks" to ImeNavBarHooks())

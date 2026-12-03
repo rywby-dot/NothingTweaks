@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -20,7 +19,7 @@
             android:layout_marginBottom="10dp"
             android:text="@string/pref_hide_statusbar_icons_desc"
             android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="@color/menu_detail_secondary" />
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
         <!-- 1. Clock -->
         <LinearLayout
@@ -38,21 +37,18 @@
                 android:paddingEnd="16dp"
                 android:text="@string/hide_icon_clock"
                 android:textSize="15sp"
-                android:textColor="@color/menu_ink" />
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_hide_clock"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:thumbTint="@color/switch_thumb_tint"
-                app:trackDecorationTint="@color/switch_track_decoration_tint"
-                app:trackTint="@color/switch_track_tint" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/dialog_outline_variant"
+            android:background="?attr/colorOutlineVariant"
             android:alpha="0.2" />
 
         <!-- 2. Silent Icon -->
@@ -71,21 +67,18 @@
                 android:paddingEnd="16dp"
                 android:text="@string/hide_icon_silent"
                 android:textSize="15sp"
-                android:textColor="@color/menu_ink" />
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_hide_mute"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:thumbTint="@color/switch_thumb_tint"
-                app:trackDecorationTint="@color/switch_track_decoration_tint"
-                app:trackTint="@color/switch_track_tint" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/dialog_outline_variant"
+            android:background="?attr/colorOutlineVariant"
             android:alpha="0.2" />
 
         <!-- 3. Network Type (5G / 4G) -->
@@ -104,21 +97,18 @@
                 android:paddingEnd="16dp"
                 android:text="@string/hide_icon_network_type"
                 android:textSize="15sp"
-                android:textColor="@color/menu_ink" />
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_hide_network_type"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:thumbTint="@color/switch_thumb_tint"
-                app:trackDecorationTint="@color/switch_track_decoration_tint"
-                app:trackTint="@color/switch_track_tint" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/dialog_outline_variant"
+            android:background="?attr/colorOutlineVariant"
             android:alpha="0.2" />
 
         <!-- 4. SIM 1 Indicator -->
@@ -137,21 +127,18 @@
                 android:paddingEnd="16dp"
                 android:text="@string/hide_icon_sim1"
                 android:textSize="15sp"
-                android:textColor="@color/menu_ink" />
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_hide_sim1"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:thumbTint="@color/switch_thumb_tint"
-                app:trackDecorationTint="@color/switch_track_decoration_tint"
-                app:trackTint="@color/switch_track_tint" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/dialog_outline_variant"
+            android:background="?attr/colorOutlineVariant"
             android:alpha="0.2" />
 
         <!-- 5. SIM 2 Indicator -->
@@ -170,21 +157,18 @@
                 android:paddingEnd="16dp"
                 android:text="@string/hide_icon_sim2"
                 android:textSize="15sp"
-                android:textColor="@color/menu_ink" />
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_hide_sim2"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:thumbTint="@color/switch_thumb_tint"
-                app:trackDecorationTint="@color/switch_track_decoration_tint"
-                app:trackTint="@color/switch_track_tint" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/dialog_outline_variant"
+            android:background="?attr/colorOutlineVariant"
             android:alpha="0.2" />
 
         <!-- 6. Dual SIM Indicator -->
@@ -203,21 +187,18 @@
                 android:paddingEnd="16dp"
                 android:text="@string/hide_icon_dual_sim"
                 android:textSize="15sp"
-                android:textColor="@color/menu_ink" />
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_hide_dual_sim"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:thumbTint="@color/switch_thumb_tint"
-                app:trackDecorationTint="@color/switch_track_decoration_tint"
-                app:trackTint="@color/switch_track_tint" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/dialog_outline_variant"
+            android:background="?attr/colorOutlineVariant"
             android:alpha="0.2" />
 
         <!-- 7. Alarm Icon -->
@@ -236,15 +217,12 @@
                 android:paddingEnd="16dp"
                 android:text="@string/hide_icon_alarm"
                 android:textSize="15sp"
-                android:textColor="@color/menu_ink" />
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_hide_alarm"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:thumbTint="@color/switch_thumb_tint"
-                app:trackDecorationTint="@color/switch_track_decoration_tint"
-                app:trackTint="@color/switch_track_tint" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
     </LinearLayout>

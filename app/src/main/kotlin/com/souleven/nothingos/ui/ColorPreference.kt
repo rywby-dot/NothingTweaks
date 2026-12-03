@@ -69,10 +69,6 @@ class ColorPreference @JvmOverloads constructor(
         updateSummary()
     }
 
-    fun refreshSummary() {
-        updateSummary()
-    }
-
     private fun updateSummary() {
         summary = if (value == VALUE_OFF) {
             "Off — keep the stock adaptive colour"
@@ -101,9 +97,18 @@ class ColorPreference @JvmOverloads constructor(
             setSingleLine()
             if (this@ColorPreference.value != VALUE_OFF) setText(this@ColorPreference.value)
             setPadding(dp(14), dp(10), dp(14), dp(10))
-            setTextColor(ContextCompat.getColor(context, R.color.menu_ink))
-            setHintTextColor(ContextCompat.getColor(context, R.color.menu_detail_secondary))
-            setBackgroundResource(R.drawable.dialog_edit_field)
+            val tv = TypedValue()
+            context.theme.resolveAttribute(com.google.android.material.R.attr.colorOnSurface, tv, true)
+            setTextColor(tv.data)
+            context.theme.resolveAttribute(com.google.android.material.R.attr.colorOutline, tv, true)
+            setHintTextColor(tv.data)
+            context.theme.resolveAttribute(com.google.android.material.R.attr.colorOutlineVariant, tv, true)
+            val strokeCol = tv.data
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = dp(12).toFloat()
+                setStroke(dp(1), strokeCol)
+            }
         }
 
         val preview = TextView(context).apply {
@@ -163,7 +168,6 @@ class ColorPreference @JvmOverloads constructor(
 
         root.addView(TextView(context).apply {
             text = "Or enter a hex value"
-            setTextColor(ContextCompat.getColor(context, R.color.menu_detail_secondary))
             setPadding(0, dp(12), 0, dp(4))
         })
         root.addView(hexField)
@@ -181,9 +185,7 @@ class ColorPreference @JvmOverloads constructor(
                 }
             }
             .setNegativeButton("Cancel", null)
-            .create()
-            .glass()
-            .apply { show() }
+            .show()
     }
 
     private fun parse(raw: String?): Int? {

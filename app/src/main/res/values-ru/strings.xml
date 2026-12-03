@@ -7,9 +7,9 @@
     <string name="status_inactive_desc">Включите Nothing Tweaks в LSPosed, выберите нужные приложения, затем перезагрузите устройство.</string>
 
     <!-- Settings Integration -->
-    <string name="cat_settings_integration">Интеграция в Настройки</string>
-    <string name="pref_integrate_settings_title">Показывать в Настройках</string>
-    <string name="pref_integrate_settings_summary">Отображать Nothing Tweaks в верхней части системных настроек. При желании вы можете скрыть значок приложения из лаунчера.</string>
+
+
+
 
     <!-- System -->
     <string name="category_system">Система</string>
@@ -289,6 +289,26 @@
     <string name="app_version_line">Nothing Tweaks v%1$s</string>
     <string name="toast_root_required">Разрешение root не предоставлено</string>
     <string name="toast_browser_unavailable">Не удалось открыть браузер</string>
-    <string name="toast_settings_scope">Интегрировано в Настройки. (Убедитесь, что \'Настройки\' отмечены в области видимости LSPosed)</string>
+
     <string name="toast_reboot_required">Перезагрузите телефон, чтобы включить эту функцию.</string>
+
+    <!-- Scheduled charging -->
+    <string name="pref_battery_cap_schedule_title">Добавить диапазон времени</string>
+    <string name="pref_battery_cap_schedule_summary">Применять лимит только в этом ежедневном диапазоне. Вне него зарядкой управляет Nothing OS. При использовании расписания отключите штатную умную зарядку.</string>
+    <string name="pref_battery_cap_start_title">Время начала</string>
+    <string name="pref_battery_cap_end_title">Время окончания</string>
+    <string name="pref_battery_cap_alarm_title">Снимать лимит перед будильником</string>
+    <string name="pref_battery_cap_alarm_summary">Возобновлять обычную зарядку перед ближайшим будильником. Лимит остаётся снятым до конца диапазона; системный лимит Nothing OS продолжает действовать.</string>
+    <string name="pref_battery_cap_alarm_minutes_title">За сколько минут до будильника</string>
+    <string name="pref_battery_cap_minutes_error">Введите целое число от 1 до 1440.</string>
+    <string name="pref_battery_cap_minutes_summary">За %1$d мин. до будильника</string>
+    <string name="pref_battery_cap_time_error">Время начала и окончания должно отличаться.</string>
+
+    <!-- Scheduled charging notification -->
+    <string name="charging_schedule_notification_channel">Зарядка по расписанию</string>
+    <string name="charging_schedule_notification_active">Расписание зарядки активно</string>
+    <string name="charging_schedule_notification_paused">Лимит зарядки достигнут</string>
+    <string name="charging_schedule_notification_text">Лимит: %1$d%% до %2$s</string>
+    <string name="charging_schedule_notification_details">Отключите текущий диапазон один раз, чтобы возобновить обычную зарядку. Системный лимит Nothing OS продолжает действовать.</string>
+    <string name="charging_schedule_notification_skip">Выключить в этот раз</string>
 </resources>

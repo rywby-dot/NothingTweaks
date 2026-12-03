@@ -2,20 +2,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <!-- 0. Settings Integration -->
-    <PreferenceCategory
-        app:key="cat_settings_integration"
-        app:title="@string/cat_settings_integration"
-        app:iconSpaceReserved="false">
-
-        <SwitchPreferenceCompat
-            app:key="pref_integrate_settings"
-            app:title="@string/pref_integrate_settings_title"
-            app:summary="@string/pref_integrate_settings_summary"
-            app:defaultValue="true"
-            app:iconSpaceReserved="false" />
-    </PreferenceCategory>
-
     <PreferenceCategory
         app:key="cat_material_theme"
         app:title="@string/cat_material_theme"
@@ -676,12 +662,50 @@
             app:title="@string/pref_battery_cap_level_title"
             app:summary="@string/pref_battery_cap_level_summary"
             app:defaultValue="80"
-            app:min="50"
-            android:max="95"
-            app:seekBarIncrement="5"
+            app:min="1"
+            android:max="100"
+            app:seekBarIncrement="1"
             app:showSeekBarValue="true"
             app:updatesContinuously="false"
             app:dependency="pref_battery_cap_enabled"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_battery_cap_schedule"
+            app:title="@string/pref_battery_cap_schedule_title"
+            app:summary="@string/pref_battery_cap_schedule_summary"
+            app:defaultValue="false"
+            app:dependency="pref_battery_cap_enabled"
+            app:iconSpaceReserved="false" />
+
+        <com.souleven.nothingos.ui.TimePreference
+            app:key="pref_battery_cap_start"
+            app:title="@string/pref_battery_cap_start_title"
+            app:defaultValue="1320"
+            app:dependency="pref_battery_cap_schedule"
+            app:iconSpaceReserved="false" />
+
+        <com.souleven.nothingos.ui.TimePreference
+            app:key="pref_battery_cap_end"
+            app:title="@string/pref_battery_cap_end_title"
+            app:defaultValue="420"
+            app:dependency="pref_battery_cap_schedule"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_battery_cap_alarm"
+            app:title="@string/pref_battery_cap_alarm_title"
+            app:summary="@string/pref_battery_cap_alarm_summary"
+            app:defaultValue="false"
+            app:dependency="pref_battery_cap_schedule"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="pref_battery_cap_alarm_minutes"
+            app:title="@string/pref_battery_cap_alarm_minutes_title"
+            app:dialogMessage="@string/pref_battery_cap_minutes_error"
+            app:defaultValue="60"
+            app:dependency="pref_battery_cap_alarm"
             app:iconSpaceReserved="false" />
 
         <SwitchPreferenceCompat

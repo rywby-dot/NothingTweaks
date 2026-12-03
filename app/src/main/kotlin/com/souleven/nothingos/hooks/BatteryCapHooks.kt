@@ -8,13 +8,17 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
+import android.os.Binder
 import android.os.IBinder
+import android.provider.Settings
 import com.souleven.nothingos.MainHook.Companion.TAG
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XposedBridge
 import de.robv.android.xposed.XposedHelpers
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam
 import java.io.File
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 
 class BatteryCapHooks : HookModule {
 
@@ -23,7 +27,7 @@ class BatteryCapHooks : HookModule {
         const val KEY_LEVEL = "pref_battery_cap_level"
         const val KEY_NOTIFY = "pref_battery_cap_notify"
         private const val DEFAULT_LEVEL = 80
-        private const val HYSTERESIS_PCT = 2
+        private const val SETTING_PAUSED = "nothing_tweaks_battery_cap_paused"
         private const val CLASS_BATTERY_SERVICE = "com.android.server.BatteryService"
         private const val ICHARGE_SERVICE_NAME = "vendor.noth.hardware.charge.ICharge/default"
         private const val NOTIFICATION_CHANNEL_ID = "battery_cap_channel"
@@ -37,15 +41,11 @@ class BatteryCapHooks : HookModule {
 
     private var iChargeInstance: Any? = null
     private var iChargeResolved = false
-
-    @Volatile
-    private var overrideEnabled: Boolean? = null
-
-    @Volatile
-    private var overrideLevel: Int? = null
-
-    @Volatile
-    private var overrideNotify: Boolean? = null
+    @Volatile private var scheduler: BatteryChargeScheduler? = null
+    @Volatile private var scheduleNotification: BatteryScheduleNotification? = null
+    private val ownHardwareCall = ThreadLocal<Boolean>()
+    private val hardwareLock = ReentrantLock()
+    @Volatile private var nativeChargingEnabled = true
 
     @Volatile
     private var isCapped = false
@@ -55,9 +55,6 @@ class BatteryCapHooks : HookModule {
 
     @Volatile
     private var lastHardwareEnabled: Boolean? = null
-
-    @Volatile
-    private var lastPlugged: Boolean? = null
 
     @Volatile
     private var isNotificationShown = false
@@ -72,10 +69,7 @@ class BatteryCapHooks : HookModule {
         prefsRef = prefs
         classLoaderRef = lpparam.classLoader
 
-        prefs.addListener {
-            onPreferencesChanged()
-        }
-
+        hookChargingRequests(lpparam.classLoader)
         hookBatteryService(lpparam.classLoader)
     }
 
@@ -98,8 +92,6 @@ class BatteryCapHooks : HookModule {
                         val ctx = param.args[0] as? Context
                         if (ctx != null) {
                             appContext = ctx
-                            prefsRef.init(ctx)
-                            registerCapReceiver(ctx, classLoader)
                         }
                     }
                 }
@@ -107,54 +99,47 @@ class BatteryCapHooks : HookModule {
         } catch (_: Throwable) {}
 
         try {
-            XposedHelpers.findAndHookMethod(
-                batteryServiceClass,
-                "processValuesLocked",
-                Boolean::class.javaPrimitiveType,
-                object : XC_MethodHook() {
-                    override fun beforeHookedMethod(param: MethodHookParam) {
-                        batteryServiceInstance = param.thisObject
-                        if (appContext == null) {
-                            appContext = try {
-                                XposedHelpers.getObjectField(param.thisObject, "mContext") as? Context
-                            } catch (_: Throwable) { null }
-                            appContext?.let {
-                                prefsRef.init(it)
-                                registerCapReceiver(it, classLoader)
-                            }
-                        }
-
-                        enforceBatteryCap(param.thisObject, classLoader)
-                    }
-                }
-            )
-            XposedBridge.log("$TAG [BatteryCap] Hooked BatteryService#processValuesLocked")
-        } catch (t: Throwable) {
-            XposedBridge.log("$TAG [BatteryCap] FAILED to hook processValuesLocked: ${t.message}")
-        }
-
-        // on system boot / service ready, ensure hardware charging is initially in safe, enabled state
-        try {
-            XposedHelpers.findAndHookMethod(
-                batteryServiceClass,
-                "onBootPhase",
-                Int::class.javaPrimitiveType,
+            XposedHelpers.findAndHookMethod(batteryServiceClass, "update",
+                XposedHelpers.findClass("android.hardware.health.HealthInfo", classLoader),
                 object : XC_MethodHook() {
                     override fun afterHookedMethod(param: MethodHookParam) {
-                        val phase = param.args[0] as? Int ?: return
-                        // PHASE_BOOT_COMPLETED = 1000
-                        if (phase == 1000) {
-                            if (!isCapped) {
-                                setHardwareChargingEnabled(true, classLoader)
+                        if (param.hasThrowable()) return
+                        batteryServiceInstance = param.thisObject
+                        onPreferencesChanged()
+                    }
+                })
+        } catch (t: Throwable) {
+            XposedBridge.log("$TAG [BatteryCap] Failed to hook BatteryService#update: ${t.message}")
+        }
+
+        try {
+            XposedHelpers.findAndHookMethod(
+                batteryServiceClass, "onBootPhase", Int::class.javaPrimitiveType,
+                object : XC_MethodHook() {
+                    override fun afterHookedMethod(param: MethodHookParam) {
+                        if ((param.args[0] as Int) != 600) return
+                        val ctx = appContext ?: return
+                        try {
+                            if (Settings.Global.getInt(ctx.contentResolver, SETTING_PAUSED, 0) == 1) {
+                                lastHardwareEnabled = false
                             }
+                            registerCapReceiver(ctx)
+                            scheduleNotification = BatteryScheduleNotification(ctx)
+                            scheduler = BatteryChargeScheduler(ctx, prefsRef) { onPreferencesChanged() }
+                            scheduler?.start()
+                            prefsRef.init(ctx)
+                        } catch (t: Throwable) {
+                            XposedBridge.log("$TAG [BatteryCap] Scheduler initialization failed: ${t.message}")
                         }
                     }
                 }
             )
-        } catch (_: Throwable) {}
+        } catch (t: Throwable) {
+            XposedBridge.log("$TAG [BatteryCap] Failed to hook boot phase: ${t.message}")
+        }
     }
 
-    private fun registerCapReceiver(context: Context, classLoader: ClassLoader) {
+    private fun registerCapReceiver(context: Context) {
         if (receiverRegistered) return
         synchronized(this) {
             if (receiverRegistered) return
@@ -166,33 +151,12 @@ class BatteryCapHooks : HookModule {
                 val receiver = object : BroadcastReceiver() {
                     override fun onReceive(ctx: Context?, intent: Intent?) {
                         if (intent == null) return
-                        XposedBridge.log("$TAG [BatteryCap] Live broadcast received: ${intent.action}")
-                        if (intent.hasExtra(KEY_ENABLED)) {
-                            overrideEnabled = intent.getBooleanExtra(KEY_ENABLED, false)
-                        }
-                        if (intent.hasExtra(KEY_LEVEL)) {
-                            overrideLevel = intent.getIntExtra(KEY_LEVEL, DEFAULT_LEVEL)
-                        }
-                        if (intent.hasExtra(KEY_NOTIFY)) {
-                            overrideNotify = intent.getBooleanExtra(KEY_NOTIFY, true)
-                        }
+                        // Read persisted preferences; never accept hardware settings from broadcast extras.
                         prefsRef.forceReload()
-                        onPreferencesChanged()
                     }
                 }
 
-                try {
-                    // Context.RECEIVER_EXPORTED = 0x2
-                    val method = context.javaClass.getMethod(
-                        "registerReceiver",
-                        BroadcastReceiver::class.java,
-                        IntentFilter::class.java,
-                        Int::class.javaPrimitiveType
-                    )
-                    method.invoke(context, receiver, filter, 0x2)
-                } catch (_: Throwable) {
-                    context.registerReceiver(receiver, filter)
-                }
+                context.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
                 receiverRegistered = true
                 XposedBridge.log("$TAG [BatteryCap] Dynamic BATTERY_CAP_CHANGED receiver registered")
             } catch (t: Throwable) {
@@ -202,7 +166,7 @@ class BatteryCapHooks : HookModule {
     }
 
     private fun enforceBatteryCap(service: Any, classLoader: ClassLoader) {
-        if (!::prefsRef.isInitialized) return
+        if (!::prefsRef.isInitialized || !prefsRef.isLoaded) return
 
         val healthInfo = try {
             XposedHelpers.getObjectField(service, "mHealthInfo")
@@ -220,19 +184,19 @@ class BatteryCapHooks : HookModule {
         }
 
         val isPlugged = plugType != 0
-        val plugChanged = (lastPlugged != null && lastPlugged != isPlugged)
-        lastPlugged = isPlugged
-
-        val enabled = overrideEnabled ?: prefsRef.getBoolean(KEY_ENABLED, false)
-        val capLevel = overrideLevel ?: prefsRef.getInt(KEY_LEVEL, DEFAULT_LEVEL)
-        val notify = overrideNotify ?: prefsRef.getBoolean(KEY_NOTIFY, true)
+        val scheduleState = scheduler?.state
+        val scheduled = prefsRef.getBoolean(BatteryChargeSchedule.KEY_SCHEDULE, false)
+        val enabled = prefsRef.getBoolean(KEY_ENABLED, false) &&
+            (!scheduled || scheduleState?.limitActive == true)
+        val capLevel = prefsRef.getInt(KEY_LEVEL, DEFAULT_LEVEL).coerceIn(1, 100)
+        val notify = prefsRef.getBoolean(KEY_NOTIFY, true) && !scheduled
 
         if (!enabled || !isPlugged) {
-            // unplugged or feature disabled: unconditionally restore hardware charging
-            val wasCapped = isCapped
+            // Release only our own pause, leaving Nothing OS and thermal protection in control.
             isCapped = false
-            setHardwareChargingEnabled(true, classLoader, force = (plugChanged || wasCapped))
+            releaseHardwarePause(batteryLevel, classLoader)
             updateNotification(false, capLevel, notify)
+            scheduleNotification?.update(false, capLevel, false, null)
             lastCapLevel = capLevel
             return
         }
@@ -243,62 +207,56 @@ class BatteryCapHooks : HookModule {
             if (batteryLevel < capLevel) {
                 // user increased cap above current battery level: force resume charging immediately
                 isCapped = false
-                setHardwareChargingEnabled(true, classLoader, force = true)
+                releaseHardwarePause(batteryLevel, classLoader)
                 updateNotification(false, capLevel, notify)
             }
         }
         lastCapLevel = capLevel
 
-        if (batteryLevel >= capLevel) {
+        if (BatteryChargeSchedule.shouldPause(batteryLevel, capLevel, isCapped,
+                prefsRef.getBoolean(BatteryChargeSchedule.KEY_SCHEDULE, false))) {
             // limit reached or exceeded: stop charging
             if (!isCapped) {
                 isCapped = true
                 XposedBridge.log("$TAG [BatteryCap] Battery level ($batteryLevel%) reached cap ($capLevel%). Pausing charging.")
-                setHardwareChargingEnabled(false, classLoader)
-                updateNotification(true, capLevel, notify)
             }
-            // override batteryStatus to BATTERY_STATUS_NOT_CHARGING (4) so the lockscreen,
-            // status bar, and settings reflect "plugged in, not charging"
-            try {
-                XposedHelpers.setIntField(healthInfo, "batteryStatus", 4)
-            } catch (_: Throwable) {}
-        } else if (batteryLevel <= (capLevel - HYSTERESIS_PCT)) {
-            // dropped below hysteresis threshold : resume charging
-            if (isCapped) {
-                XposedBridge.log("$TAG [BatteryCap] Battery dropped to $batteryLevel%. Resuming charging up to $capLevel%.")
-            }
-            isCapped = false
-            setHardwareChargingEnabled(true, classLoader)
-            updateNotification(false, capLevel, notify)
-        } else if (isCapped) {
-            // inside the 2% hysteresis band while capped: maintain paused charging
             setHardwareChargingEnabled(false, classLoader)
-            try {
-                XposedHelpers.setIntField(healthInfo, "batteryStatus", 4)
-            } catch (_: Throwable) {}
+            updateNotification(true, capLevel, notify)
         } else {
-            // below cap and not capped: actively ensure hardware charging is ENABLED!
-            setHardwareChargingEnabled(true, classLoader, force = plugChanged)
+            isCapped = false
+            releaseHardwarePause(batteryLevel, classLoader)
+            updateNotification(false, capLevel, notify)
+        }
+        scheduleNotification?.update(scheduled, capLevel, isCapped, scheduleState?.windowEnd)
+    }
+
+    private fun releaseHardwarePause(batteryLevel: Int, classLoader: ClassLoader) {
+        if (lastHardwareEnabled != false) return
+        val resolver = appContext?.contentResolver ?: return
+        val mode = Settings.System.getInt(resolver, NothingChargingLimit.SETTING_MODE, 0)
+        val chargeFull = Settings.System.getInt(resolver, NothingChargingLimit.SETTING_CHARGE_FULL, 0) != 0
+        if (NothingChargingLimit.permitsCharging(mode, batteryLevel, chargeFull)) {
+            setHardwareChargingEnabled(true, classLoader)
         }
     }
 
     private fun onPreferencesChanged() {
         val service = batteryServiceInstance ?: return
         val classLoader = classLoaderRef ?: return
-
+        val identity = Binder.clearCallingIdentity()
         try {
             val lock = XposedHelpers.getObjectField(service, "mLock")
             if (lock != null) {
                 synchronized(lock) {
                     enforceBatteryCap(service, classLoader)
-                    XposedHelpers.callMethod(service, "processValuesLocked", true)
                 }
             } else {
                 enforceBatteryCap(service, classLoader)
-                XposedHelpers.callMethod(service, "processValuesLocked", true)
             }
-        } catch (_: Throwable) {
-            enforceBatteryCap(service, classLoader)
+        } catch (t: Throwable) {
+            XposedBridge.log("$TAG [BatteryCap] Failed to update charging limit: ${t.message}")
+        } finally {
+            Binder.restoreCallingIdentity(identity)
         }
     }
 
@@ -322,42 +280,61 @@ class BatteryCapHooks : HookModule {
         return iChargeInstance
     }
 
-    private fun setHardwareChargingEnabled(enabled: Boolean, classLoader: ClassLoader, force: Boolean = false) {
-        if (!force && lastHardwareEnabled == enabled) {
-            return
-        }
-        lastHardwareEnabled = enabled
+    private fun hookChargingRequests(classLoader: ClassLoader) {
+        val proxy = XposedHelpers.findClassIfExists("vendor.noth.hardware.charge.ICharge\$Stub\$Proxy", classLoader) ?: return
+        try {
+            XposedHelpers.findAndHookMethod(proxy, "setUsb_charger_en", Int::class.javaPrimitiveType,
+                object : XC_MethodHook() {
+                    override fun beforeHookedMethod(param: MethodHookParam) {
+                        if (ownHardwareCall.get() == true) return
+                        hardwareLock.lock()
+                        nativeChargingEnabled = (param.args[0] as Int) != 0
+                        if (isCapped) param.args[0] = 0
+                    }
 
-        // 1. Hardware PMIC control via Nothing ICharge AIDL HAL
-        // We solely use setUsb_charger_en(1 / 0) which is Nothing's direct hardware switch.
-        // We intentionally do NOT touch setChargeFccInt because setting FCC to 0 mA clamps
-        // current at 0 mA and passing -1 does not restore current in Qualcomm HAL voters.
+                    override fun afterHookedMethod(param: MethodHookParam) {
+                        if (ownHardwareCall.get() != true) hardwareLock.unlock()
+                    }
+                })
+        } catch (t: Throwable) {
+            XposedBridge.log("$TAG [BatteryCap] Failed to observe native charging requests: ${t.message}")
+        }
+    }
+
+    private fun setHardwareChargingEnabled(enabled: Boolean, classLoader: ClassLoader) = hardwareLock.withLock {
+        if (lastHardwareEnabled == enabled) return
+        val value = if (enabled && nativeChargingEnabled) 1 else 0
+        var applied = false
         val iCharge = getICharge(classLoader)
         if (iCharge != null) {
             try {
-                val usbVal = if (enabled) 1 else 0
-                XposedHelpers.callMethod(iCharge, "setUsb_charger_en", usbVal)
-                XposedBridge.log("$TAG [BatteryCap] Called ICharge#setUsb_charger_en($usbVal)")
+                ownHardwareCall.set(true)
+                XposedHelpers.callMethod(iCharge, "setUsb_charger_en", value)
+                applied = true
             } catch (t: Throwable) {
+                iChargeResolved = false
+                iChargeInstance = null
                 XposedBridge.log("$TAG [BatteryCap] ICharge#setUsb_charger_en error: ${t.message}")
+            } finally {
+                ownHardwareCall.remove()
             }
         }
-
-        // 2. Sysfs control fallback for Linux power supply drivers (safe charging_enabled only)
-        val writeVal = if (enabled) "1" else "0"
-        val nodes = listOf(
-            "/sys/class/power_supply/battery/charging_enabled" to writeVal,
-            "/sys/class/power_supply/battery/battery_charging_enabled" to writeVal,
-            "/sys/class/qcom-battery/charging_enabled" to writeVal
-        )
-
-        for ((path, value) in nodes) {
-            try {
-                val file = File(path)
-                if (file.exists() && file.canWrite()) {
-                    file.writeText(value)
-                }
-            } catch (_: Throwable) {}
+        if (!applied) {
+            for (path in listOf("/sys/class/power_supply/battery/charging_enabled",
+                    "/sys/class/power_supply/battery/battery_charging_enabled",
+                    "/sys/class/qcom-battery/charging_enabled")) {
+                try {
+                    val file = File(path)
+                    if (file.exists() && file.canWrite()) {
+                        file.writeText(value.toString())
+                        applied = true
+                    }
+                } catch (_: Throwable) {}
+            }
+        }
+        if (applied) {
+            lastHardwareEnabled = enabled
+            appContext?.let { Settings.Global.putInt(it.contentResolver, SETTING_PAUSED, if (enabled) 0 else 1) }
         }
     }
 
